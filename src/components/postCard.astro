@@ -15,17 +15,17 @@ interface Props {
 const { title, tags = [], date, image, link, color } = Astro.props;
 ---
 
-<a href={link} class="card" style={color ? `--card-color: ${color}` : undefined} data-astro-prefetch>
+<a href={link} class="tile" style={color ? `--tile: ${color}` : undefined} data-astro-prefetch>
   <Image
     src={image}
     alt=""
-    class="card-image"
+    class="tile-image"
     widths={[320, 640, 960]}
     sizes="(max-width: 640px) 90vw, 22rem"
     transition:name={`thumb-${link}`}
     loading="lazy"
   />
-  <h3>{title}</h3>
+  <h2>{title}</h2>
   <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-  {tags.length > 0 && <div class="card-tags">{tags.map((tag) => <Tag name={tag} />)}</div>}
+  {tags.length > 0 && <div class="tile-tags">{tags.map((tag) => <Tag name={tag} />)}</div>}
 </a>

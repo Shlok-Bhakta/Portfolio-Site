@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Panel from "../components/Panel.astro";
+import Prompt from "../components/Prompt.astro";
 import Tag from "../components/Tag.astro";
 import experienceData from "../data/experience.json";
 import skillsData from "../data/skills.json";
@@ -30,17 +31,25 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
 ██╔══██║██║  ██║  ████╔═████║ ██║  ██║  ╚██╔╝
 ██║  ██║╚█████╔╝  ╚██╔╝ ╚██╔╝ ██████╔╝   ██║
 ╚═╝  ╚═╝ ╚════╝    ╚═╝   ╚═╝  ╚═════╝    ╚═╝`;
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// "TAMUHACK 25 - Winner" -> { name: "TAMUHACK 25", won: true }
+function organization(raw: string) {
+  const won = /winner/i.test(raw);
+  return { name: raw.replace(/\s*-\s*winner/i, ""), won };
+}
 ---
 
 <Base title="Shlok Bhakta" currentPath="/">
-  <main class="page stack">
-    <Panel title="Welcome" as="section">
-      <p class="prompt mb-5"><b>shlok@portfolio</b>:<i>~</i>$ fastfetch</p>
+  <main class="page">
+    <Panel title="shlok@portfolio: ~" class="session">
+      <Prompt class="hero-prompt"><span data-type="fastfetch">fastfetch</span></Prompt>
       <div class="fetch">
         <pre class="fetch-art" aria-hidden="true">{art}</pre>
         <div class="fetch-info">
           <h1 class="accent text-xl">Shlok_Bhakta</h1>
-          <div class="text-subtext1" aria-hidden="true">---------------------</div>
+          <div class="text-overlay0" aria-hidden="true">---------------------</div>
           <dl>
             {info.map(([key, value]) => (
               <div>
@@ -54,12 +63,10 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
             </div>
             <div>
               <dt>Socials:</dt>
-              <dd>
-                <ul class="mt-1 ml-4 grid gap-1">
-                  {socials.map(({ label, href }) => (
-                    <li><a class="link" href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
-                  ))}
-                </ul>
+              <dd class="fetch-socials">
+                {socials.map(({ label, href }) => (
+                  <a class="link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+                ))}
               </dd>
             </div>
           </dl>
@@ -68,53 +75,92 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
           </div>
         </div>
       </div>
-    </Panel>
 
-    <Panel title="Experience" as="section">
-      {Object.entries(experienceData).map(([category, entries], index) => (
-        <div class:list={{ "mt-10": index > 0 }}>
-          <h2 class="accent text-2xl mb-6">{category}</h2>
-          <div class="grid gap-7">
-            {entries.map((entry) => (
-              <a class="lift" href={entry.url} target="_blank" rel="noopener">
-                <Panel title={entry.title}>
-                  <p>{entry.date} | [{entry.organization}]</p>
-                  <div class="flex flex-wrap gap-2 my-2">
-                    {entry.tags.map((tag) => <Tag name={tag.name} color={tag.color} icon={tag.icon} />)}
-                  </div>
-                  <p class="text-subtext0">{entry.description}</p>
-                  {"achievement" in entry && <p class="mt-2 text-subtext0">{entry.achievement}</p>}
-                </Panel>
-              </a>
-            ))}
-          </div>
-        </div>
+      {Object.entries(experienceData).map(([category, entries]) => (
+        <>
+          <Prompt as="h2" label={category}>cat {slug(category)}.log</Prompt>
+          <ol class="log">
+            {entries.map((entry) => {
+              const org = organization(entry.organization);
+              return (
+                <li>
+                  <a class="log-entry" href={entry.url} target="_blank" rel="noopener">
+                    <div class="log-head">
+                      <h3 class="log-title">{entry.title}</h3>
+                      <span class="log-org">@ {org.name}</span>
+                      {org.won && <span class="log-award">★ winner</span>}
+                      <span class="log-date">{entry.date}</span>
+                    </div>
+                    <p class="log-body">{entry.description}</p>
+                    {"achievement" in entry && <p class="log-body log-award">{entry.achievement}</p>}
+                    <div class="log-tags">
+                      {entry.tags.map((tag) => <Tag name={tag.name} color={tag.color} icon={tag.icon} />)}
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </>
       ))}
-    </Panel>
 
-    <Panel title="Skills & Technologies" as="section">
-      {Object.entries(skillsData).map(([category, skills], index) => (
-        <div class:list={{ "mt-8": index > 0 }}>
-          <h2 class="accent text-lg font-semibold mb-5">{category}</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6">
-            {skills.map((skill) => (
-              <a class="lift" href={skill.url} target="_blank" rel="noopener noreferrer">
-                <Panel title={skill.name} color={skill.color} tabOffset="0.4rem" padding="1.75rem 1rem 1.25rem">
-                  <img class="mx-auto h-9 w-9 object-contain" src={skill.icon} alt="" width="36" height="36" loading="lazy" />
-                </Panel>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </Panel>
-
-    <Panel title="Bye 👋" as="section">
-      <div class="py-4 text-center">
-        <p class="text-4xl font-bold text-subtext0">Thanks for Reading!</p>
-        <p class="mt-8"><a class="link" href="/blog/">Check out my blog</a></p>
+      <Prompt as="h2" label="Skills and technologies">tree skills/</Prompt>
+      <div class="tree">
+        <p class="tree-root" aria-hidden="true">skills/</p>
+        <ul class="tree-branches">
+          {Object.entries(skillsData).map(([category, skills]) => (
+            <li>
+              <h3 class="tree-dir" aria-label={category}>{slug(category)}/</h3>
+              <ul class="chips">
+                {skills.map((skill) => (
+                  <li>
+                    <a class="chip" href={skill.url} target="_blank" rel="noopener noreferrer" style={`--chip: ${skill.color}`}>
+                      <img src={skill.icon} alt="" width="22" height="22" loading="lazy" />
+                      {skill.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <Prompt>echo "Thanks for reading!"</Prompt>
+      <p class="text-3xl md:text-4xl font-bold text-subtext0">Thanks for reading!</p>
+      <Prompt class="mt-8!"><a class="link cursor" href="/blog/">cd ~/blog</a></Prompt>
     </Panel>
   </main>
   <p class="secret">nothing to see here...</p>
+
+  <script>
+    // On the first visit of a session the hero types its command, then prints
+    // the output. Skipped for reduced motion and on later page views.
+    document.addEventListener("astro:page-load", () => {
+      const command = document.querySelector<HTMLElement>("[data-type]");
+      const prompt = command?.closest(".prompt");
+      if (!command || !prompt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("typed")) return;
+        sessionStorage.setItem("typed", "1");
+      } catch {
+        return;
+      }
+      const text = command.dataset.type ?? "";
+      const panel = prompt.parentElement;
+      panel?.classList.add("typing");
+      command.classList.add("cursor");
+      command.textContent = "";
+      let index = 0;
+      const timer = setInterval(() => {
+        command.textContent = text.slice(0, ++index);
+        if (index < text.length) return;
+        clearInterval(timer);
+        setTimeout(() => {
+          command.classList.remove("cursor");
+          panel?.classList.remove("typing");
+        }, 220);
+      }, 55);
+    });
+  </script>
 </Base>

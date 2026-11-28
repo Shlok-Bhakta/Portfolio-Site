@@ -75,10 +75,14 @@ body {
   outline-offset: 2px;
 }
 
+.page-narrow {
+  max-width: 58rem;
+}
+
 .page {
-  width: min(100% - 2rem, 72rem);
+  width: min(100% - 1.5rem, 68rem);
   margin-inline: auto;
-  padding-block: 2.5rem 1.5rem;
+  padding-block: 2.75rem 1.5rem;
 }
 
 .stack > * + * {
@@ -100,116 +104,66 @@ body {
   color: var(--accent);
 }
 
-/* ---------- navbar ---------- */
+/* ---------- tmux-style status bar: the site's navigation ---------- */
 
-.site-nav {
+.tmux {
   position: sticky;
   top: 0;
   z-index: 50;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem 1rem;
-  background: color-mix(in srgb, var(--color-base) 95%, transparent);
-  border-bottom: 1px solid var(--color-overlay0);
-  backdrop-filter: blur(4px);
-}
-
-.site-logo {
-  color: var(--accent);
-  font-size: 2.25rem;
-  line-height: 2.5rem;
+  align-items: stretch;
+  gap: 0.25rem;
+  height: 2rem;
+  padding-inline: 0.5rem;
+  color: var(--color-crust);
+  font-size: 0.9rem;
+  line-height: 2rem;
   white-space: nowrap;
+  background: var(--accent);
 }
 
-.site-logo::after {
-  content: "";
-  display: inline-block;
-  width: 0.4em;
-  height: 0.72em;
-  margin-left: 0.15em;
-  vertical-align: -0.04em;
-  background: currentColor;
-  animation: blink 1.1s step-end infinite;
+.tmux a {
+  padding-inline: 0.6rem;
+  transition: background-color 120ms, color 120ms;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+.tmux a:hover {
+  background: color-mix(in srgb, var(--color-crust) 22%, transparent);
 }
 
-.nav-links {
-  display: flex;
-  gap: 1rem;
-}
-
-.nav-link,
-.nav-toggle {
-  padding: 0.25rem 0.75rem;
-  color: var(--color-text);
-  font-size: 0.875rem;
-  background: color-mix(in srgb, var(--color-surface0) 50%, transparent);
-  border: 1px solid var(--color-overlay0);
-  transition: color 150ms, border-color 150ms, background-color 150ms;
-}
-
-.nav-link:hover,
-.nav-toggle:hover,
-.nav-link[aria-current="page"] {
+.tmux a[aria-current="page"] {
   color: var(--accent);
-  border-color: var(--accent);
-  background: var(--color-surface0);
-}
-
-.nav-toggle {
-  display: none;
-  padding: 0.5rem;
-  color: var(--accent);
-}
-
-.nav-menu {
-  width: min(100% - 3rem, 28rem);
-  margin: 5rem auto auto;
-  padding: 0;
-  color: var(--color-text);
   background: var(--color-crust);
-  border: 1px solid var(--color-overlay0);
 }
 
-.nav-menu::backdrop {
-  background: color-mix(in srgb, var(--color-base) 90%, transparent);
-  backdrop-filter: blur(12px);
+.tmux a:focus-visible {
+  outline-color: var(--color-crust);
+  outline-offset: -3px;
 }
 
-.nav-menu-head {
+.tmux-session {
+  font-weight: 700;
+}
+
+.tmux-right {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.5rem;
-  color: var(--accent);
-  background: var(--color-mantle);
-  border-bottom: 1px solid var(--color-overlay0);
+  gap: 0.75rem;
+  margin-left: auto;
+  padding-inline: 0.6rem;
 }
 
-.nav-menu-links {
-  display: grid;
-  gap: 1rem;
-  padding: 1.5rem;
-}
-
-.nav-menu-links .nav-link {
-  padding: 1rem;
-  font-size: 1rem;
-}
-
-@media (max-width: 767px) {
-  .nav-links {
-    display: none;
+@media (max-width: 639px) {
+  .tmux {
+    padding-inline: 0;
+    font-size: 0.85rem;
   }
 
-  .nav-toggle {
-    display: block;
+  .tmux a {
+    padding-inline: 0.5rem;
+  }
+
+  .tmux-right {
+    display: none;
   }
 }
 
@@ -225,7 +179,7 @@ body {
 
 .panel-body {
   height: 100%;
-  padding: var(--panel-padding, 2rem 1.5rem 1.5rem);
+  padding: var(--panel-padding, 2.5rem clamp(1rem, 4vw, 2.5rem) 2.5rem);
   background: rgb(30 30 46 / 0.85);
   border: 1px solid var(--color-overlay1);
   box-shadow:
@@ -241,10 +195,10 @@ body {
 
 .panel-tab {
   position: absolute;
-  top: -0.75rem;
-  left: var(--panel-tab-offset, 1.5rem);
+  top: -0.85rem;
+  left: var(--panel-tab-offset, clamp(0.75rem, 3vw, 1.75rem));
   z-index: 2;
-  max-width: calc(100% - var(--panel-tab-offset, 1.5rem) - 0.75rem);
+  max-width: calc(100% - 1.5rem);
   margin: 0;
   padding: 0.25rem 0.75rem;
   overflow: hidden;
@@ -285,19 +239,8 @@ body {
   }
 
   .panel-body {
-    padding: var(--panel-padding-mobile, 1.75rem 1rem 1rem);
+    padding-top: 2rem;
   }
-}
-
-/* a panel that is itself a link lifts a little */
-.lift {
-  display: block;
-  height: 100%;
-  transition: transform 250ms ease-out;
-}
-
-.lift:hover {
-  transform: translateY(-4px);
 }
 
 /* ---------- tag chip ---------- */
@@ -320,58 +263,303 @@ body {
   object-fit: contain;
 }
 
-/* ---------- post / project card ---------- */
+/* ---------- shell session: a prompt line, then its output ---------- */
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: 1.5rem;
+.session .prompt:not(:first-child) {
+  margin-top: 3.75rem;
+}
+
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6ch;
+  margin-bottom: 1.5rem;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.prompt-host {
+  color: var(--color-green);
+}
+
+.prompt-path {
+  color: var(--color-blue);
+}
+
+.prompt-sign {
+  color: var(--color-overlay1);
+}
+
+h1.prompt,
+h2.prompt {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+}
+
+@media (max-width: 639px) {
+  /* keep heading prompts on one line on a phone: drop the user@host part */
+  h1.prompt .prompt-host,
+  h2.prompt .prompt-host,
+  h1.prompt .prompt-host + .prompt-sign,
+  h2.prompt .prompt-host + .prompt-sign {
+    display: none;
+  }
+
+  .prompt {
+    overflow-wrap: anywhere;
+  }
+}
+
+.cursor::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.2em;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.output-note {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--color-overlay1);
+  font-size: 0.875rem;
+}
+
+/* ---------- log: experience entries on a rail, like a commit graph ---------- */
+
+.log {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  height: 100%;
-  padding: 1rem;
-  background: var(--color-mantle);
-  border: 2px solid var(--card-color, var(--color-overlay1));
-  transition: background-color 200ms, transform 250ms ease-out, box-shadow 250ms;
+.log-entry {
+  position: relative;
+  display: block;
+  padding: 0 0.75rem 2rem 1.75rem;
+  border-left: 1px solid var(--color-surface1);
+  margin-left: 0.4rem;
 }
 
-.card:hover {
-  background: var(--color-surface0);
-  transform: translateY(-4px);
-  box-shadow: 0 0 0 1px var(--card-color, var(--color-overlay1)), 0 10px 24px -12px var(--card-color, transparent);
+.log li:last-child .log-entry {
+  padding-bottom: 0.25rem;
+  border-image: linear-gradient(var(--color-surface1) 1.5rem, transparent) 1;
 }
 
-.card-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.log-entry::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: -0.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
   background: var(--color-base);
+  transition: background-color 150ms, box-shadow 150ms;
 }
 
-.card h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.4;
+.log-entry:hover::before,
+.log-entry:focus-visible::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-.card time {
-  color: var(--color-blue);
+.log-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.9rem;
+}
+
+.log-title {
+  color: var(--color-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: color 150ms;
+}
+
+.log-entry:hover .log-title {
+  color: var(--accent);
+}
+
+.log-org {
+  color: var(--accent);
+}
+
+.log-award {
+  color: var(--color-yellow);
+}
+
+.log-date {
+  margin-left: auto;
+  color: var(--color-overlay2);
   font-size: 0.875rem;
 }
 
-.card-tags {
+.log-body {
+  max-width: 78ch;
+  margin-top: 0.5rem;
+  color: var(--color-subtext0);
+  line-height: 1.65;
+}
+
+.log-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.25rem;
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 639px) {
+  .log-date {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* ---------- tree: skills drawn like `tree skills/` ---------- */
+
+.tree {
+  line-height: 1.5;
+}
+
+.tree-root,
+.tree-dir {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.tree-branches {
+  margin: 0.25rem 0 0 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tree-branches > li {
+  position: relative;
+  padding: 0.6rem 0 0.6rem 2rem;
+  border-left: 1px solid var(--color-overlay0);
+}
+
+.tree-branches > li::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  left: 0;
+  width: 1.5rem;
+  border-top: 1px solid var(--color-overlay0);
+}
+
+/* the last branch's rail stops at its elbow */
+.tree-branches > li:last-child {
+  border-left-color: transparent;
+}
+
+.tree-branches > li:last-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  height: 1.35rem;
+  border-left: 1px solid var(--color-overlay0);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.65rem;
+  color: var(--color-text);
+  font-size: 0.925rem;
+  background: color-mix(in srgb, var(--color-surface0) 55%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--chip, var(--accent)) 55%, transparent);
+  transition: background-color 150ms, border-color 150ms, transform 150ms;
+}
+
+.chip:hover {
+  background: var(--color-surface0);
+  border-bottom-color: var(--chip, var(--accent));
+  transform: translateY(-2px);
+}
+
+.chip img {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+}
+
+/* ---------- tiles: notes and projects in a listing ---------- */
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+}
+
+.tile-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--color-mantle);
+  border: 2px solid var(--tile, var(--color-overlay1));
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+.tile:hover .tile-image,
+.tile:focus-visible .tile-image {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--tile, var(--color-overlay1));
+}
+
+.tile h2 {
+  margin-top: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 150ms;
+}
+
+.tile:hover h2 {
+  color: var(--accent);
+}
+
+.tile time {
+  color: var(--color-overlay2);
+  font-size: 0.875rem;
+}
+
+.tile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 /* ---------- neofetch hero ---------- */
@@ -379,14 +567,19 @@ body {
 .fetch {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  align-items: flex-start;
+  gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* the hero types its command, then prints (see index.astro) */
+.typing .fetch {
+  visibility: hidden;
 }
 
 .fetch-art {
   margin: 0;
   color: var(--accent);
-  font-size: clamp(0.45rem, 2.1vw, 1rem);
+  font-size: clamp(0.45rem, 2.2vw, 1.2rem);
   line-height: normal;
   user-select: none;
 }
@@ -398,7 +591,12 @@ body {
 
 .fetch-info dt {
   display: inline;
+  margin-right: 1ch;
   color: var(--accent);
+}
+
+.fetch-info dd.fetch-socials {
+  display: inline-flex;
 }
 
 .fetch-info dd {
@@ -407,25 +605,17 @@ body {
   color: var(--color-subtext0);
 }
 
+.fetch-socials {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 1.5ch;
+}
+
 .fetch-swatches {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.75rem;
   user-select: none;
-}
-
-.prompt {
-  color: var(--color-subtext0);
-}
-
-.prompt b {
-  color: var(--color-green);
-  font-weight: 400;
-}
-
-.prompt i {
-  color: var(--color-blue);
-  font-style: normal;
 }
 
 .secret {

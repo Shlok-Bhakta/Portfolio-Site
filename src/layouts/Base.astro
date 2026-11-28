@@ -131,6 +131,17 @@ const {
         requestAnimationFrame(step);
       }
 
+      // The status bar's clock, in tmux's default format: 14:05 28-Nov-26
+      function tickClock() {
+        const clock = document.querySelector("[data-clock]");
+        if (!clock) return;
+        const now = new Date();
+        const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        const month = now.toLocaleDateString("en-US", { month: "short" });
+        clock.textContent = `${time} ${String(now.getDate()).padStart(2, "0")}-${month}-${String(now.getFullYear()).slice(2)}`;
+      }
+      setInterval(tickClock, 15_000);
+
       document.addEventListener("astro:page-load", () => {
         panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
         for (const panel of panels) {
@@ -138,12 +149,7 @@ const {
           if (tab) panel.addEventListener("pointerenter", () => glitch(tab));
         }
 
-        const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
-        document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
-        document.querySelector("[data-menu-close]")?.addEventListener("click", () => menu?.close());
-        menu?.addEventListener("click", (event) => {
-          if (event.target === menu) menu.close();
-        });
+        tickClock();
       });
     </script>
   </body>
