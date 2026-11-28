@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import Tag from "./Tag.astro";
 import { formatDate } from "../lib/content";
 
 interface Props {
@@ -8,141 +9,23 @@ interface Props {
   date: Date;
   image: ImageMetadata;
   link: string;
-  index?: number;
+  color?: string;
 }
 
-const { title, tags = [], date, image, link, index } = Astro.props;
-const tagNames = tags.join(" · ").toLowerCase();
+const { title, tags = [], date, image, link, color } = Astro.props;
 ---
 
-<a href={link} class="entry" data-astro-prefetch>
-  <div class="entry-image-wrap">
-    <Image
-      src={image}
-      alt=""
-      class="entry-image"
-      widths={[240, 480, 720]}
-      sizes="(max-width: 680px) 104px, 240px"
-      transition:name={title}
-      loading="lazy"
-    />
-  </div>
-  <div class="entry-copy">
-    <h2>{title}</h2>
-    <p class="entry-meta">
-      {index !== undefined && <span class="entry-index">{String(index + 1).padStart(3, "0")}</span>}
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-      {tagNames && <span class="entry-tags">{tagNames}</span>}
-    </p>
-  </div>
-  <span class="entry-arrow" aria-hidden="true">→</span>
+<a href={link} class="card" style={color ? `--card-color: ${color}` : undefined} data-astro-prefetch>
+  <Image
+    src={image}
+    alt=""
+    class="card-image"
+    widths={[320, 640, 960]}
+    sizes="(max-width: 640px) 90vw, 22rem"
+    transition:name={`thumb-${link}`}
+    loading="lazy"
+  />
+  <h3>{title}</h3>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  {tags.length > 0 && <div class="card-tags">{tags.map((tag) => <Tag name={tag} />)}</div>}
 </a>
-
-<style>
-  .entry {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(160px, 240px) 1fr auto;
-    gap: clamp(1.25rem, 3.5vw, 3rem);
-    align-items: center;
-    padding: 1.25rem 1rem;
-    overflow: hidden;
-    color: inherit;
-    isolation: isolate;
-    transition: color 350ms var(--ease);
-  }
-
-  .entry::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--accent);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 450ms var(--ease);
-  }
-
-  .entry:hover {
-    color: var(--ink);
-  }
-
-  .entry:hover::before {
-    transform: scaleY(1);
-  }
-
-  .entry-image-wrap {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--ink-raised);
-  }
-
-  .entry-image {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    filter: grayscale(0.6) contrast(1.05);
-    transition: filter 300ms ease, transform 500ms var(--ease);
-  }
-
-  .entry:hover .entry-image {
-    filter: none;
-    transform: scale(1.04);
-  }
-
-  h2 {
-    margin: 0;
-    font-size: clamp(1.5rem, 3.2vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-  }
-
-  .entry-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 1rem;
-    margin: 0.8rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    opacity: 0.55;
-  }
-
-  .entry-arrow {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    transition: transform 300ms var(--ease), border-color 300ms;
-  }
-
-  .entry:hover .entry-arrow {
-    border-color: currentColor;
-    transform: rotate(-45deg);
-  }
-
-  @media (max-width: 680px) {
-    .entry {
-      grid-template-columns: 104px 1fr;
-      gap: 1rem;
-      padding-inline: 0.5rem;
-    }
-
-    .entry-arrow,
-    .entry-tags {
-      display: none;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-    }
-
-    .entry-meta {
-      margin-top: 0.45rem;
-    }
-  }
-</style>

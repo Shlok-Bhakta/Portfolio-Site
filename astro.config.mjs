@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 import rehypeWordLinks from "./src/lib/wordlinks";
@@ -12,7 +13,9 @@ function legacyRedirects() {
   for (const [collection, route] of [["notes", "post"], ["projects", "project"]]) {
     const root = new URL(`./src/content/${collection}/`, import.meta.url);
     for (const slug of readdirSync(root)) {
-      const frontmatter = readFileSync(new URL(`${slug}/index.md`, root), "utf8").split("\n---")[0];
+      const file = [".mdx", ".md"].map((ext) => new URL(`${slug}/index${ext}`, root)).find((url) => existsSync(url));
+      if (!file) continue;
+      const frontmatter = readFileSync(file, "utf8").split("\n---")[0];
       const id = frontmatter.match(/^legacyId: (\S+)$/m)?.[1];
       const title = frontmatter.match(/^title: "?(.+?)"?$/m)?.[1];
       if (!id) continue;
@@ -27,6 +30,7 @@ export default defineConfig({
   site: "https://shlokbhakta.dev",
   output: "static",
   trailingSlash: "ignore",
+  integrations: [mdx()],
   redirects: {
     "/contact": "/",
     ...legacyRedirects(),

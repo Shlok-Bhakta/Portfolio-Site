@@ -3,25 +3,23 @@ title: "Upgrading the Homelab Server"
 date: 2025-01-01
 thumbnail: ./thumbnail.png
 tags: ["HomeLab"]
+color: "#c9eedf"
 legacyId: vj3js3fo1ydpebm
 ---
 I want to store family photos, and I have a server already, so I think it's about time to beef up this server and give it a huge amount of storage so that I don't have to worry about the storage ever filling up or me having to expand it in the future. So, during this Black Friday, I decided to pick up a 5 terabyte Seagate drive for about $50, and this should be able to store all of our photos for a long time from my entire family. This also gives me an excuse to migrate off of Google Photos and use something open source.
 
 
-<div style="column-count: 2 !important; column-gap: 20px !important; max-width: 800px !important; margin: 0 auto !important; padding: 20px !important;">
-    <div style="break-inside: avoid !important; margin-bottom: 20px !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;">
-        <img src="/media/homelab-drive-5375.jpeg" style="width: 100% !important; height: auto !important; object-fit: cover !important; border-radius: 16px !important;" />
-    </div>
-    <div style="break-inside: avoid !important; margin-bottom: 20px !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;">
-        <img src="/media/homelab-drive-5376.jpeg" style="width: 100% !important; aspect-ratio: 2/3 !important; object-fit: cover !important; border-radius: 16px !important;" />
-    </div>
-    <div style="break-inside: avoid !important; margin-bottom: 20px !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;">
-        <img src="/media/homelab-drive-5378.jpeg" style="width: 100% !important; aspect-ratio: 16/9 !important; object-fit: cover !important; border-radius: 16px !important;" />
-    </div>
-    <div style="break-inside: avoid !important; margin-bottom: 20px !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;">
-        <img src="/media/homelab-drive-5377.jpeg" style="width: 100% !important; height: auto !important; object-fit: cover !important; border-radius: 16px !important;" />
-    </div>
-</div>
+<Gallery>
+
+![The 5TB Seagate drive](./drive.jpeg)
+
+![The server it is going into](./server.jpeg)
+
+![The server with its lid off](./open-case.jpeg)
+
+![The drive installed](./installed.jpeg)
+
+</Gallery>
 
 
 Alright now that we got the drive installed lets go ahead and stop all the running containers so I can go ahead and move the data over!
@@ -66,7 +64,7 @@ sdc                         8:32   0  1.8T  0 disk
 I used to just store all my data on a USB drive, not only is that a waste of a USB drive, but I have to look at it dangling out of the computer, and it makes future transport of this powerhouse really difficult. So during this Black Friday I splurged on a 5TB hard drive from Seagate, and It's now time to set this guy up!
 
 # Make the drive GPT
-Apparently MBR can't go past 2TB which is a big nono for me as that would be a waste of <a href="https://github.com/Shlok-Bhakta/Portfolio-Site" target="_blank" style="text-decoration: none;"><span style="border-image: linear-gradient(to right, #7649FE, #5643FD); border-image-slice: 1; border-bottom: 2px solid; transition: border-bottom 0.1s ease-out; color: inherit; cursor: pointer; background: none; -webkit-background-clip: initial; -webkit-text-fill-color: initial;" onmouseover="this.style.borderBottom='none'; this.style.background='linear-gradient(to right, #7649FE, #5643FD)'; this.style.webkitBackgroundClip='text'; this.style.webkitTextFillColor='transparent'" onmouseout="this.style.background='none'; this.style.webkitBackgroundClip='initial'; this.style.webkitTextFillColor='initial'; this.style.borderImage='linear-gradient(to right, #7649FE, #5643FD)'; this.style.borderImageSlice='1'; this.style.borderBottom='2px solid'">space</span></a> so lets run GNU Parted and change that.
+Apparently MBR can't go past 2TB which is a big nono for me as that would be a waste of space so lets run GNU Parted and change that.
 ```bash
 shlok@kiwi:~$ sudo parted /dev/sda
 (parted) mklabel gpt
@@ -104,7 +102,7 @@ sda                         8:0    0  4.5T  0 disk
 ```
 
 # Drive Mounting
-Now I just gotta mount this drive to my system, and it should be good to go. I am using this as a replacement to my USB drive, so I'm going to remount my USB drive as `usb2` then mount my main drive as `usb1` and `cp` all the files over that way I don't have to change anything in <a href="https://www.docker.com/" target="_blank" style="text-decoration: none;"><span style="border-bottom: 2px solid #1D63ED; transition: border-bottom 0.1s ease-out; color: inherit; cursor: pointer; background: none; -webkit-background-clip: initial; -webkit-text-fill-color: initial;" onmouseover="this.style.borderBottom='none'; this.style.background='#1D63ED'; this.style.webkitBackgroundClip='text'; this.style.webkitTextFillColor='transparent'" onmouseout="this.style.background='none'; this.style.webkitBackgroundClip='initial'; this.style.webkitTextFillColor='initial'; this.style.borderBottom='2px solid #1D63ED'">docker</span></a>.
+Now I just gotta mount this drive to my system, and it should be good to go. I am using this as a replacement to my USB drive, so I'm going to remount my USB drive as `usb2` then mount my main drive as `usb1` and `cp` all the files over that way I don't have to change anything in docker.
 
 Step 1 is to use this command to get the UUID of your drives
 ```bash

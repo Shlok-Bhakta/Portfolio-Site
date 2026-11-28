@@ -3,6 +3,7 @@ title: "My Tech Stack"
 date: 2024-11-22
 thumbnail: ./thumbnail.png
 tags: ["Website", "WebDev"]
+color: "#c1dfbb"
 legacyId: vo4jvaz9pze5ti0
 ---
 # The Stack
@@ -24,7 +25,7 @@ For the front end framework, I decided to choose Svelte. Svelte has a lot of fle
 So that's the main big decision out of the way. Time to talk about a little bit of the smaller decisions. I'm not going with any one UI library. I do like the way that Shadcn is doing things, so I want to kind of veer towards those types of libraries - you can just copy paste code into your folders and then just modify it to however you need. And also Tailwind because Tailwind is a no-brainer these days and you should be using Tailwind because it's very nice. But that's all for a future article.
 
 ### The Backend
-The backend is where this stack shines. I chose Pocketbase as my backend. Pocketbase has so many features that I need just for this site specifically. Fireship mentioned something about a SPOCK stack, which I decided to promptly yoink. It was a wonderful decision. Pocketbase is a single container that I can deploy and have up and running immediately. It has an amazing web frontend, it's written in Golang, so it's blazingly fast, and has a really nice JavaScript SDK that isn't too heavy and kind of looks like Prisma. I have loved working with it, even though it uses SQLite and technically SQLite does not scale, but I'm working on a blog so it literally does not matter.
+The backend is my favorite part of this stack. I chose Pocketbase as my backend. Pocketbase has so many features that I need just for this site specifically. Fireship mentioned something about a SPOCK stack, which I decided to promptly yoink. It was a wonderful decision. Pocketbase is a single container that I can deploy and have up and running immediately. It has an amazing web frontend, it's written in Golang, so it's blazingly fast, and has a really nice JavaScript SDK that isn't too heavy and kind of looks like Prisma. I have loved working with it, even though it uses SQLite and technically SQLite does not scale, but I'm working on a blog so it literally does not matter.
 
 Not only that, it offers some features that I could use in the future. Back to the chess thing - I might be able to hook in some real-time functionality using Pocketbase + Svelte. I'll be able to store the games in my database and then have both clients subscribe to Pocketbase using their realtime features so they can play against my bots. I think that could work, though I haven't tried implementing it yet so it could completely fall apart.
 
@@ -37,7 +38,7 @@ I had never deployed a web site until now, which is a little embarrassing since 
 
 In the end, we have GitHub Actions to build the Docker image and get it into the GitHub Container Registry so I can pull them down on my own machines. Cloudflare provides their generous tunneling service that lets me expose this application from my home, even without a static IP address. Cloudflare also gives me DDoS protection, so you can't nuke my website. And I guess my Dell PowerEdge R440 is part of the stack too, since it's the machine actually running the website. It's a tank with 64GB of RAM and 16 cores worth of CPU. I got it from eBay for about $200, which I consider an absolute steal. Technically Ubuntu and Proxmox are parts of my stack too, even though most of my stuff runs on top of Docker. But that's just me trying to pad this paragraph out, lol.
 
-This was mostly an excuse to try setting up my own CI/CD pipeline, something I could call my own, because I thought it would make a good learning experience. And it sure did - I learned a lot.
+This was mostly an excuse to try setting up my own CI/CD pipeline, something I could call my own, because I thought it would make a good learning experience. And I ended up learning a lot.
 
 ### The Most Important Part!
 So, coming up with the acronym (the most important part), we have the SPACE tech stack:

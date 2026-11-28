@@ -1,22 +1,22 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import "@fontsource-variable/inter";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
 import Navbar from "../components/navbar.astro";
-import Footer from "../components/footer.astro";
 import { ACCENTS, ACCENT_COOKIE } from "../lib/accent";
 import "../styles/global.css";
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
   currentPath?: string;
-  footer?: boolean;
   noindex?: boolean;
 }
 
-const { title, description, currentPath, footer = true, noindex = false } = Astro.props;
+const {
+  title,
+  description = "Shlok Bhakta's site. I'm a developer at Texas A&M who likes web dev, CI/CD and running too many things on a homelab.",
+  currentPath,
+  noindex = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -26,7 +26,11 @@ const { title, description, currentPath, footer = true, noindex = false } = Astr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Shlok Bhakta" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0b0a10" />
+    <meta name="theme-color" content="#11111b" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/CaskCov.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
     <script is:inline define:vars={{ ACCENTS, ACCENT_COOKIE }}>
       // Pick this visit's accent before first paint: reuse the cookie if there
       // is one, otherwise roll a new colour. Page transitions swap <html>'s
@@ -44,52 +48,101 @@ const { title, description, currentPath, footer = true, noindex = false } = Astr
         document.addEventListener("astro:after-swap", applyAccent);
       })();
     </script>
-    {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
     <slot name="head" />
     <ClientRouter />
   </head>
   <body>
     <Navbar currentPath={currentPath} />
     <slot />
-    {footer && <Footer />}
 
     <script>
-      import { ACCENTS, ACCENT_COOKIE, nextAccent, type AccentName } from "../lib/accent";
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let panels: HTMLElement[] = [];
+      const lit = new WeakSet<HTMLElement>();
 
-      const root = document.documentElement;
+      // Panels within this many pixels of the cursor light up along their edge.
+      const REACH = 100;
+      let mouseX = 0;
+      let mouseY = 0;
+      let queued = false;
 
-      function saveAccent(name: AccentName) {
-        document.cookie = `${ACCENT_COOKIE}=${name}; path=/; SameSite=Lax`;
+      function paintGlow() {
+        queued = false;
+        for (const panel of panels) {
+          const box = panel.getBoundingClientRect();
+          const dx = Math.max(box.left - mouseX, 0, mouseX - box.right);
+          const dy = Math.max(box.top - mouseY, 0, mouseY - box.bottom);
+          const distance = Math.hypot(dx, dy);
+          if (distance <= REACH) {
+            panel.style.setProperty("--glow", Math.min(1, (1 - distance / REACH) * 1.2).toFixed(2));
+            panel.style.setProperty("--mx", `${mouseX - box.left}px`);
+            panel.style.setProperty("--my", `${mouseY - box.top}px`);
+            lit.add(panel);
+          } else if (lit.has(panel)) {
+            panel.style.setProperty("--glow", "0");
+            lit.delete(panel);
+          }
+        }
       }
 
-      function setAccent(name: AccentName) {
-        root.dataset.accent = name;
-        root.style.setProperty("--accent", ACCENTS[name]);
-        saveAccent(name);
-        window.dispatchEvent(new CustomEvent("accentchange", { detail: ACCENTS[name] }));
+      function queueGlow() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(paintGlow);
+      }
+
+      window.addEventListener(
+        "pointermove",
+        (event) => {
+          if (event.pointerType !== "mouse") return;
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+          queueGlow();
+        },
+        { passive: true },
+      );
+      window.addEventListener("scroll", queueGlow, { passive: true });
+
+      // Scramble a panel's title for a second when the cursor enters it.
+      const GLITCH_CHARS = "!<>-_\\/[]{}=+*^?#________";
+      const glitching = new WeakSet<HTMLElement>();
+
+      function glitch(tab: HTMLElement) {
+        if (glitching.has(tab) || reduceMotion.matches) return;
+        const original = tab.dataset.text ?? tab.textContent ?? "";
+        tab.dataset.text = original;
+        tab.setAttribute("aria-label", original);
+        glitching.add(tab);
+        let frame = 0;
+        const step = () => {
+          if (frame >= 60 || !tab.isConnected) {
+            tab.textContent = original;
+            glitching.delete(tab);
+            return;
+          }
+          if (frame % 8 === 0) {
+            tab.textContent = Array.from(original, (char) =>
+              char !== " " && Math.random() < 0.4 ? GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)] : char,
+            ).join("");
+          }
+          frame++;
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
       }
 
       document.addEventListener("astro:page-load", () => {
-        document.querySelectorAll("[data-accent-swatch]").forEach((swatch) => {
-          swatch.addEventListener("click", () => setAccent(nextAccent(root.dataset.accent ?? "")));
-        });
+        panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
+        for (const panel of panels) {
+          const tab = panel.querySelector<HTMLElement>(":scope > [data-glitch]");
+          if (tab) panel.addEventListener("pointerenter", () => glitch(tab));
+        }
 
-        const observer = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              entry.target.classList.add("in");
-              observer.unobserve(entry.target);
-            }
-          },
-          { threshold: 0.12 },
-        );
-        document.querySelectorAll<HTMLElement>(".reveal:not(.in)").forEach((element, index) => {
-          element.style.transitionDelay = `${(index % 3) * 80}ms`;
-          observer.observe(element);
+        const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
+        document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
+        document.querySelector("[data-menu-close]")?.addEventListener("click", () => menu?.close());
+        menu?.addEventListener("click", (event) => {
+          if (event.target === menu) menu.close();
         });
       });
     </script>

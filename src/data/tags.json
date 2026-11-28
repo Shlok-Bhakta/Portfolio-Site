@@ -1,0 +1,34 @@
+{
+  "HomeLab": {
+    "color": "#abdefb",
+    "icon": "/icons/tags/homelab.png"
+  },
+  "CI/CD": {
+    "color": "#d97ee8",
+    "icon": "/icons/tags/ci-cd.svg"
+  },
+  "Docker": {
+    "color": "#94e2d5",
+    "icon": "/icons/tags/docker.svg"
+  },
+  "WebDev": {
+    "color": "#5985e1",
+    "icon": "/icons/tags/webdev.svg"
+  },
+  "Website": {
+    "color": "#edac45",
+    "icon": "/icons/tags/website.svg"
+  },
+  "Godot": {
+    "color": "#5bd5eb",
+    "icon": "/icons/tags/godot.svg"
+  },
+  "Blender": {
+    "color": "#E77C0C",
+    "icon": "/icons/tags/blender.png"
+  },
+  "Tools": {
+    "color": "#ecf1d2",
+    "icon": "/icons/tags/tools.svg"
+  }
+}

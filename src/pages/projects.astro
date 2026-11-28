@@ -1,35 +1,30 @@
 ---
 import Base from "../layouts/Base.astro";
+import Panel from "../components/Panel.astro";
 import PostCard from "../components/postCard.astro";
 import { getProjects } from "../lib/content";
-import "../styles/collection.css";
 
 const projects = await getProjects();
 ---
 
-<Base
-  title="Projects | Shlok Bhakta"
-  description="Projects by Shlok Bhakta, mostly web apps and homelab work."
-  currentPath="/projects/"
->
-  <main class="collection-main page-frame">
-    <header class="collection-header">
-      <p class="collection-prompt mono"><b>~</b> $ ls -t ~/projects</p>
-      <h1 class="display-title">Projects<sup>{String(projects.length).padStart(2, "0")}</sup></h1>
-    </header>
-    <ol class="collection-list">
-      {projects.map((project, index) => (
-        <li class="reveal" transition:name={project.id}>
-          <PostCard
-            title={project.data.title}
-            tags={project.data.tags}
-            date={project.data.date}
-            image={project.data.thumbnail}
-            link={`/project/${project.id}/`}
-            index={index}
-          />
-        </li>
-      ))}
-    </ol>
+<Base title="My Projects | Shlok Bhakta" description="Projects by Shlok Bhakta, mostly web apps and homelab work." currentPath="/projects/">
+  <main class="page">
+    <Panel title="Things I Made!" as="section" tabOffset="2rem" padding="2rem">
+      <h1 class="sr-only">Projects</h1>
+      <ol class="card-grid">
+        {projects.map((project) => (
+          <li>
+            <PostCard
+              title={project.data.title}
+              tags={project.data.tags}
+              date={project.data.date}
+              image={project.data.thumbnail}
+              color={project.data.color}
+              link={`/project/${project.id}/`}
+            />
+          </li>
+        ))}
+      </ol>
+    </Panel>
   </main>
 </Base>

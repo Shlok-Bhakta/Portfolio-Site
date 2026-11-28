@@ -1,8 +1,17 @@
 import { describe, expect, test } from "bun:test";
 import skills from "../../src/data/skills.json";
 import experience from "../../src/data/experience.json";
+import tags from "../../src/data/tags.json";
+import { existsSync } from "node:fs";
 
 const HEX_COLOR = /^#[0-9a-fA-F]{3,8}$/;
+
+// Icons are files in public/, referenced by their site path.
+function expectLocalIcon(value: unknown) {
+  expect(typeof value).toBe("string");
+  expect(value as string).toMatch(/^\/icons\//);
+  expect(existsSync(`public${value}`)).toBe(true);
+}
 
 function expectValidUrl(value: unknown) {
   expect(typeof value).toBe("string");
@@ -25,7 +34,7 @@ describe("skills.json", () => {
         expect(typeof skill.name).toBe("string");
         expect((skill.name as string).length).toBeGreaterThan(0);
         expectValidUrl(skill.url);
-        expectValidUrl(skill.icon);
+        expectLocalIcon(skill.icon);
         expect(typeof skill.color).toBe("string");
         expect(skill.color as string).toMatch(HEX_COLOR);
       }
@@ -67,10 +76,19 @@ describe("experience.json", () => {
       }>) {
         for (const tag of entry.tags) {
           expect(typeof tag.name).toBe("string");
-          expectValidUrl(tag.icon);
+          expectLocalIcon(tag.icon);
           expect(tag.color as string).toMatch(HEX_COLOR);
         }
       }
+    }
+  });
+});
+
+describe("tags.json", () => {
+  test("every tag has a hex colour and an icon file", () => {
+    for (const { color, icon } of Object.values(tags)) {
+      expect(color).toMatch(HEX_COLOR);
+      expectLocalIcon(icon);
     }
   });
 });

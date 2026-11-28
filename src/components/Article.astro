@@ -1,0 +1,47 @@
+---
+// Shared body of a note or project page: back link, meta, hero image and the rendered MDX.
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Panel from "./Panel.astro";
+import Tag from "./Tag.astro";
+import Gallery from "./mdx/Gallery.astro";
+import Video from "./mdx/Video.astro";
+import { formatDate } from "../lib/content";
+import "../styles/blog.css";
+
+interface Props {
+  entry: CollectionEntry<"notes"> | CollectionEntry<"projects">;
+  /** Path of this page, used to match the card's image for the page transition. */
+  link: string;
+  back: { href: string; label: string };
+}
+
+const { entry, link, back } = Astro.props;
+const { title, date, thumbnail, tags } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Panel title={title} as="article" tabOffset="2rem" padding="2.25rem 2rem 2rem">
+  <div class="article-meta">
+    <a class="link" href={back.href}>← {back.label}</a>
+    <time class="text-blue" datetime={date.toISOString().slice(0, 10)}>{formatDate(date, "long")}</time>
+    {tags.map((tag) => <Tag name={tag} />)}
+  </div>
+  <h1 class="sr-only">{title}</h1>
+  <Image
+    class="article-hero"
+    src={thumbnail}
+    alt=""
+    widths={[768, 1536]}
+    sizes="(max-width: 800px) 92vw, 48rem"
+    transition:name={`thumb-${link}`}
+    loading="eager"
+  />
+  <div class="article">
+    <Content components={{ Gallery, Video }} />
+  </div>
+  <slot />
+</Panel>
+<script>
+  import "../lib/addcopy";
+</script>

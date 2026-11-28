@@ -1,0 +1,20 @@
+---
+import tags from "../data/tags.json";
+
+interface Props {
+  name: string;
+  /** Override the colour and icon from src/data/tags.json. */
+  color?: string;
+  icon?: string;
+}
+
+const { name } = Astro.props;
+const known = (tags as Record<string, { color: string; icon: string }>)[name];
+const color = Astro.props.color ?? known?.color;
+const icon = Astro.props.icon ?? known?.icon;
+---
+
+<span class="tag" style={color ? `--tag-color: ${color}` : undefined}>
+  {icon && <img src={icon} alt="" width="16" height="16" loading="lazy" />}
+  {name}
+</span>

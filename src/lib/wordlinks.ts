@@ -2,7 +2,8 @@ import wordLinks from "../data/wordlinks.json";
 
 // Rehype plugin: turns known tech names in prose ("Svelte", "Docker", ...)
 // into links to their homepage. Each link carries its brand colour (or a
-// two-stop gradient written "a|b") as --word, which blog.css uses on hover.
+// two-stop gradient written "a|b") as --word, a CSS gradient that blog.css
+// draws as the underline and fills the text with on hover.
 // The word list lives in src/data/wordlinks.json.
 
 interface HastNode {
@@ -20,8 +21,8 @@ const SKIP = new Set(["a", "code", "pre", "script", "style", "video", "svg"]);
 const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function wordPaint(color: string) {
-  const [from, to] = color.split("|");
-  return to ? `linear-gradient(to right, ${from}, ${to})` : from;
+  const [from, to = from] = color.split("|");
+  return `linear-gradient(to right, ${from}, ${to})`;
 }
 
 export function linkWords(text: string, words: WordLinks): HastNode[] {

@@ -4,32 +4,38 @@ interface Props {
 }
 
 const { currentPath = Astro.url.pathname } = Astro.props;
-
 const links = [
-  { href: "/#experience", label: "work", optional: true },
-  { href: "/projects/", label: "projects" },
-  { href: "/blog/", label: "notes" },
-  { href: "/resume.pdf", label: "resume", external: true, optional: true },
+  { href: "/blog/", label: "./blog" },
+  { href: "/projects/", label: "./projects" },
 ];
-
-const isActive = (href: string) => href.endsWith("/") && href !== "/" && currentPath.startsWith(href);
+const current = (href: string) => (currentPath.startsWith(href) ? "page" : undefined);
 ---
 
-<header class="site-nav-wrap">
-  <nav class="site-nav page-frame" aria-label="Primary navigation">
-    <a href="/" class="site-mark" aria-label="Shlok Bhakta, home">shlok<span aria-hidden="true">_</span></a>
-    <div class="nav-links">
-      {links.map(({ href, label, external, optional }) => (
-        <a
-          href={href}
-          class:list={{ active: isActive(href), optional }}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noopener" : undefined}
-          aria-current={isActive(href) ? "page" : undefined}
-        >
-          {label}{external && <span aria-hidden="true"> ↗</span>}
-        </a>
-      ))}
+<nav class="site-nav" aria-label="Primary">
+  <a href="/" class="site-logo" aria-label="Shlok Bhakta, home">SB~@</a>
+
+  <div class="nav-links">
+    {links.map(({ href, label }) => <a class="nav-link" href={href} aria-current={current(href)}>{label}</a>)}
+  </div>
+
+  <button class="nav-toggle" type="button" aria-label="Open menu" data-menu-open>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+  </button>
+
+  <dialog class="nav-menu" data-menu>
+    <div class="nav-menu-head">
+      <span>menu.nav</span>
+      <button type="button" class="nav-toggle" style="display: block" aria-label="Close menu" data-menu-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 18 18 6M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
-  </nav>
-</header>
+    <div class="nav-menu-links">
+      <a class="nav-link" href="/">~/home</a>
+      {links.map(({ href, label }) => <a class="nav-link" href={href} aria-current={current(href)}>{label}</a>)}
+    </div>
+  </dialog>
+</nav>
