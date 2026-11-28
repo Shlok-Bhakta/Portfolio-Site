@@ -4,7 +4,7 @@
       "title": "Software Developer",
       "organization": "American Airlines",
       "date": "06/2026 - Present",
-      "description": "Building American's first AI agent. It will sit on the employee homepage and reach more than 100,000 employees. Written in TypeScript with LangGraph and Azure AI Foundry, running on Kubernetes with Postgres.",
+      "description": "Building American's first AI agent for the employee homepage to reach more than 100,000 employees. Written in TypeScript with LangGraph and Azure AI Foundry, running on Kubernetes and Postgres.",
       "tags": [
         {
           "name": "LangGraph",
@@ -43,7 +43,7 @@
       "title": "Software Developer",
       "organization": "USAA",
       "date": "05/2025 - 08/2025",
-      "description": "Rebuilt monitoring for the enterprise ETL pipeline. Moved the checks into Terraform and cut them from 700 to 159, and added anomaly monitors across 30 microservices that took Slack pages from 44 a day to 3.",
+      "description": "Rebuilt enterprise ETL pipeline monitoring, moving checks into Terraform and cutting them from 700 to 159. Added anomaly monitors across 30 microservices, dropping Slack pages from 44 a day to 3.",
       "tags": [
         {
           "name": "AWS",
@@ -77,7 +77,7 @@
       "title": "Teaching Assistant",
       "organization": "Texas A&M University",
       "date": "08/2024 - 05/2026",
-      "description": "Ran weekly Java labs for 23 students in CS 111, Intro to Programming Concepts, and graded more than 180 submissions a week.",
+      "description": "Ran weekly Java labs for 23 students in CS 111, Intro to Programming Concepts. Graded more than 180 submissions a week.",
       "tags": [
         {
           "name": "Java",
@@ -99,7 +99,7 @@
       "organization": "TAMUhack 2026",
       "date": "01/2026",
       "award": "2nd place overall",
-      "description": "A web IDE for running jobs on SLURM supercomputers. You write and upload code, pick CPUs, memory and GPUs, and submit from the browser, or let an AI agent do it through an MCP server.",
+      "description": "Web IDE for running jobs on SLURM supercomputers from the browser. Write and upload code, pick CPUs, memory, and GPUs, and submit. An MCP server lets an AI agent do it too.",
       "tags": [
         {
           "name": "React",
@@ -148,7 +148,7 @@
       "organization": "TidalHack 2026",
       "date": "02/2026",
       "award": "Best UI/UX",
-      "description": "A group trip planner for iPhone. Friends chat in the app while Gemini reads along and builds the itinerary, finds flights and hotels, and splits receipts.",
+      "description": "Group trip planner for iPhone. Chat with friends in the app while Gemini reads along to build the itinerary, find flights and hotels, and split receipts.",
       "tags": [
         {
           "name": "Expo",
@@ -187,7 +187,7 @@
       "organization": "Tidal Hackathon Spring 2025",
       "date": "03/2025",
       "award": "Best AI app built with Cloudflare",
-      "description": "A tutor that answers with visuals: Manim videos, Desmos graphs and Mermaid diagrams generated on request. I tuned the tool-calling prompts until failed calls dropped from about 25% to 6%.",
+      "description": "Tutor that answers with visuals: Manim videos, Desmos graphs, and Mermaid diagrams generated on request. Cut failed calls from about 25% to 6% by tuning the tool-calling prompts.",
       "tags": [
         {
           "name": "React",
@@ -227,7 +227,7 @@
       "organization": "TAMUhack 2025",
       "date": "01/2025",
       "award": "Best AI app built with Cloudflare",
-      "description": "In-flight entertainment that lets passengers watch movies together and chat. A 1 Hz sync loop keeps every seat within two seconds of each other.",
+      "description": "In-flight entertainment where passengers watch movies together and chat. A 1 Hz sync loop keeps every seat within two seconds of each other.",
       "tags": [
         {
           "name": "Svelte",
@@ -272,7 +272,7 @@
       "title": "Bandit",
       "organization": "Self Led",
       "date": "11/2026",
-      "description": "Turns a Meta Neural Band into a remote for up to five devices. Rust firmware on an ESP32-S3 reads the band's gestures and shows up to each device as a Bluetooth keyboard and mouse. Comes with an iPhone app and a Mac menu bar helper.",
+      "description": "Turns a Meta Neural Band into a remote for up to five devices. ESP32-S3 Rust firmware reads gestures, acting as a Bluetooth keyboard and mouse for each device, with an iPhone app and Mac menu bar helper.",
       "tags": [
         {
           "name": "Rust",
@@ -301,7 +301,7 @@
       "title": "Blender Web",
       "organization": "Self Led",
       "date": "10/2026",
-      "description": "Blender 5.2 compiled to WebAssembly with a WebGPU backend. The real C++ editors, Python API, Eevee and Cycles CPU rendering run in a browser tab.",
+      "description": "Blender 5.2 compiled to WebAssembly with a WebGPU backend. Runs the real C++ editors, Python API, Eevee, and Cycles CPU rendering right in a browser tab.",
       "tags": [
         {
           "name": "C++",
@@ -339,7 +339,7 @@
       "title": "Gala Engine",
       "organization": "Self Led",
       "date": "09/2026",
-      "description": "Builds iPhone and iPad apps from Linux. One command syncs the code to a Mac, runs the tests and build there, signs the app and delivers it to the phone over Tailscale.",
+      "description": "Builds iPhone and iPad apps from Linux in one command. Syncs the code to a Mac, runs the tests and build there, signs the app, and delivers it to the phone over Tailscale.",
       "tags": [
         {
           "name": "Python",
@@ -368,7 +368,7 @@
       "title": "ResuMate",
       "organization": "Self Led",
       "date": "02/2025",
-      "description": "A resume builder that runs entirely in the browser. You write in Markdown, paste a job posting, and it scores keyword matches and tunes the resume with a model of your choice.",
+      "description": "Resume builder running entirely in the browser. Write in Markdown, paste a job posting, and it scores keyword matches and tunes the resume with a model of your choice.",
       "tags": [
         {
           "name": "Svelte",
@@ -396,7 +396,7 @@
       "title": "Homelab",
       "organization": "Self Led",
       "date": "01/2018 - Present",
-      "description": "Two servers running 11 Docker services behind Cloudflare Tunnels and Tailscale. It started on an old MacBook.",
+      "description": "Two servers running 11 Docker services behind Cloudflare Tunnels and Tailscale. Started on an old MacBook.",
       "tags": [
         {
           "name": "Proxmox",
