@@ -11,7 +11,7 @@ test("unknown route renders the 404 page with the missing path", async ({ page }
 test("/contact sends visitors home", async ({ page }) => {
   await page.goto("/contact/");
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Shlok_Bhakta" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Shlok Bhakta" })).toBeVisible();
 });
 
 test("static assets are served", async ({ request }) => {

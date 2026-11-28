@@ -18,7 +18,7 @@ test("blog page lists every note, newest first", async ({ page }) => {
 test("a note renders its Markdown, code blocks and tech links", async ({ page }) => {
   await page.goto("/post/upgrading-the-homelab-server/");
   await expect(page.getByRole("heading", { level: 1, name: "Upgrading the Homelab Server" })).toBeVisible();
-  await expect(page.locator(".panel-tab")).toHaveText("shlok@portfolio: ~/blog/upgrading-the-homelab-server");
+  await expect(page.locator(".panel-tab .sr-only")).toHaveText("shlok@portfolio: ~/blog/upgrading-the-homelab-server");
   await expect(page.locator("img.article-hero")).toBeVisible();
   await expect(page.locator(".article pre").first()).toBeVisible();
   await expect(page.locator(".article pre .copy-button").first()).toBeAttached();

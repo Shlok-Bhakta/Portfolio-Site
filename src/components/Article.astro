@@ -25,12 +25,12 @@ const { Content } = await render(entry);
 ---
 
 <Panel title={`shlok@portfolio: ~/${section}/${entry.id}`} as="article" class="session">
-  <Prompt path={`~/${section}`}>cat {entry.id}.mdx</Prompt>
+  <Prompt path={`~/${section}`} class="article-cmd"><span aria-hidden="true">cat {entry.id}.mdx</span></Prompt>
   <header class="article-header">
     <h1>{title}</h1>
     <div class="article-meta">
       <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, "long")}</time>
-      {tags.map((tag) => <Tag name={tag} />)}
+      {tags.length > 0 && <ul class="tile-tags" aria-label="Tags">{tags.map((tag) => <li><Tag name={tag} /></li>)}</ul>}
     </div>
   </header>
   <Image

@@ -10,12 +10,14 @@ interface Props {
   image: ImageMetadata;
   link: string;
   color?: string;
+  /** Heading level of the title, to fit the page's outline. */
+  heading?: "h2" | "h3";
 }
 
-const { title, tags = [], date, image, link, color } = Astro.props;
+const { title, tags = [], date, image, link, color, heading: Heading = "h2" } = Astro.props;
 ---
 
-<a href={link} class="tile" style={color ? `--tile: ${color}` : undefined} data-astro-prefetch>
+<article class="tile" style={color ? `--tile: ${color}` : undefined}>
   <Image
     src={image}
     alt=""
@@ -25,7 +27,7 @@ const { title, tags = [], date, image, link, color } = Astro.props;
     transition:name={`thumb-${link}`}
     loading="lazy"
   />
-  <h2>{title}</h2>
+  <Heading class="tile-title"><a class="stretched" href={link} data-astro-prefetch>{title}</a></Heading>
   <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-  {tags.length > 0 && <div class="tile-tags">{tags.map((tag) => <Tag name={tag} />)}</div>}
-</a>
+  {tags.length > 0 && <ul class="tile-tags" aria-label="Tags">{tags.map((tag) => <li><Tag name={tag} /></li>)}</ul>}
+</article>

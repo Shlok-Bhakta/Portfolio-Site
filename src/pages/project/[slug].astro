@@ -15,7 +15,7 @@ const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tag
 ---
 
 <Base title={`${title} | Shlok Bhakta`} description={`${title}, a project by Shlok Bhakta.`} currentPath="/projects/">
-  <main class="page page-narrow">
+  <main class="page page-narrow" id="main">
     <Article entry={project} link={`/project/${project.id}/`} section="projects">
       {relatedNotes.length > 0 && (
         <section class="related-posts">
@@ -30,6 +30,7 @@ const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tag
                   image={note.data.thumbnail}
                   color={note.data.color}
                   link={`/post/${note.id}/`}
+                  heading="h3"
                 />
               </li>
             ))}

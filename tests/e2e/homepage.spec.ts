@@ -4,10 +4,7 @@ test("homepage prints the fetch card, experience log and skills tree", async ({ 
   await page.goto("/");
   await expect(page).toHaveTitle(/Shlok Bhakta/);
 
-  await expect(page.getByRole("link", { name: "Shlok Bhakta, home" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1, name: "Shlok_Bhakta" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "See Resume" })).toHaveAttribute("href", "/resume.pdf");
-  await expect(page.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:shlokbhakta1@gmail.com");
+  await expect(page.getByRole("heading", { level: 1, name: "Shlok Bhakta" })).toBeVisible();
 
   // each section is a shell command whose accessible name is plain English
   for (const name of ["Work Experience", "Personal Projects and Events", "Skills and technologies"]) {
@@ -16,6 +13,39 @@ test("homepage prints the fetch card, experience log and skills tree", async ({ 
 
   await expect(page.locator(".log-entry", { hasText: "Cabin Connect" })).toContainText("winner");
   await expect(page.locator(".chip", { hasText: "Svelte" })).toHaveAttribute("href", /svelte/);
+});
+
+// What a recruiter needs in the first few seconds: who, what, and how to reach him.
+test("name, role, resume and contact are on the first screen", async ({ page }) => {
+  for (const viewport of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1, name: "Shlok Bhakta" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText("Full-stack developer.")).toBeInViewport({ ratio: 1 });
+    const actions = page.getByRole("list", { name: "Resume and contact" });
+    await expect(actions.getByRole("link", { name: "resume.pdf" })).toBeInViewport({ ratio: 1 });
+    await expect(actions.getByRole("link", { name: "resume.pdf" })).toHaveAttribute("href", "/resume.pdf");
+    await expect(actions.getByRole("link", { name: "email" })).toHaveAttribute("href", "mailto:shlokbhakta1@gmail.com");
+    await expect(actions.getByRole("link", { name: "linkedin" })).toBeInViewport({ ratio: 1 });
+    await expect(actions.getByRole("link", { name: "github" })).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test("the resume is one click away on every page", async ({ page }) => {
+  for (const path of ["/", "/blog/", "/post/my-tech-stack/", "/projects/"]) {
+    await page.goto(path);
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: /resume/ })).toHaveAttribute("href", "/resume.pdf");
+  }
+});
+
+test("link previews have a title, description and image", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Shlok Bhakta | Full-stack developer");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Shlok Bhakta/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /full-stack developer/);
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(image).toBe("https://shlokbhakta.dev/og.png");
+  expect((await request.get("/og.png")).status()).toBe(200);
 });
 
 test("the homepage is one window: no panel sits inside another", async ({ page }) => {
@@ -36,32 +66,26 @@ test("every image on the homepage loads", async ({ page }) => {
   expect(broken).toEqual([]);
 });
 
-test("the accent colour stays the same across pages", async ({ page }) => {
-  await page.goto("/");
-  const accent = () => page.evaluate(() => document.documentElement.dataset.accent);
-  const first = await accent();
-  expect(first).toBeTruthy();
-
-  await page.goto("/blog/");
-  expect(await accent()).toBe(first);
-
-  // client-side page transitions swap <html>'s attributes; the accent must come back
-  await page.getByRole("link", { name: "Projects", exact: true }).click();
-  await expect(page).toHaveTitle(/Projects/);
-  expect(await accent()).toBe(first);
+test("the accent is always purple", async ({ page }) => {
+  for (const path of ["/", "/blog/", "/post/my-tech-stack/"]) {
+    await page.goto(path);
+    const bar = await page.locator(".tmux").evaluate((nav) => getComputedStyle(nav).backgroundColor);
+    expect(bar, path).toBe("rgb(203, 166, 247)");
+  }
 });
 
 test("the status bar navigates and marks the current window", async ({ page }) => {
   await page.goto("/");
   const bar = page.getByRole("navigation", { name: "Primary" });
-  await expect(bar.getByRole("link", { name: "Home", exact: true })).toHaveText("0:home*");
+  await expect(bar.getByRole("link", { name: "home", exact: true })).toHaveText("0:home*");
+  await expect(bar.getByRole("link", { name: "home", exact: true })).toHaveAttribute("aria-current", "page");
 
-  await bar.getByRole("link", { name: "Blog", exact: true }).click();
+  await bar.getByRole("link", { name: "blog", exact: true }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
-  await expect(bar.getByRole("link", { name: "Blog", exact: true })).toHaveText("1:blog*");
-  await expect(bar.getByRole("link", { name: "Home", exact: true })).toHaveText("0:home");
+  await expect(bar.getByRole("link", { name: "blog", exact: true })).toHaveText("1:blog*");
+  await expect(bar.getByRole("link", { name: "home", exact: true })).toHaveText("0:home");
 
-  await bar.getByRole("link", { name: "Projects", exact: true }).click();
+  await bar.getByRole("link", { name: "projects", exact: true }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
   await expect(page).toHaveTitle(/Projects/);
 });
@@ -69,7 +93,8 @@ test("the status bar navigates and marks the current window", async ({ page }) =
 test("the status bar fits on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "Projects", exact: true })).toBeInViewport();
+  await expect(page.getByRole("link", { name: "projects", exact: true })).toBeInViewport();
+  await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: /resume/ })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
@@ -77,7 +102,7 @@ test("the page renders without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByText("Full Stack Development")).toBeVisible();
+  await expect(page.getByText("Full-stack developer.")).toBeVisible();
   await expect(page.locator(".log-entry").first()).toBeVisible();
   await context.close();
 });

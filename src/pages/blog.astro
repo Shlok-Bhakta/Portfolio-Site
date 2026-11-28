@@ -9,7 +9,7 @@ const entries = await getNotes();
 ---
 
 <Base title="Blog | Shlok Bhakta" description="Shlok Bhakta's blog. Notes on software and the homelab." currentPath="/blog/">
-  <main class="page">
+  <main class="page" id="main">
     <Panel title="shlok@portfolio: ~/blog" class="session">
       <Prompt as="h1" path="~/blog" label="Blog">ls -t</Prompt>
       <p class="output-note">total {entries.length}</p>

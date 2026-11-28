@@ -92,7 +92,7 @@ Names like Svelte or Docker turn into links to their homepage, underlined in the
 
 ```bash
 bun run test                               # unit tests
-bun run build && bunx playwright test      # browser tests against dist/
+bun run build && bunx playwright test      # browser tests against dist/, including accessibility and text-size checks
 ```
 
 ## Deploy

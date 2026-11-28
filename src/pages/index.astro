@@ -8,19 +8,19 @@ import skillsData from "../data/skills.json";
 
 const info = [
   ["Languages", "JavaScript, Python, Java, C++"],
-  ["Profession", "Full Stack Development"],
   ["Location", "College Station, TX"],
   ["Education", "Texas A&M University (2026)"],
   ["Degree", "B.A. Computer Science"],
-  ["Minor", "Cybersecurity Minor"],
+  ["Minor", "Cybersecurity"],
   ["Locale", "English (US) - Fluent"],
 ];
 
-const socials = [
-  { label: "GitHub", href: "https://github.com/Shlok-Bhakta" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/shlokbhakta" },
-  { label: "Twitter", href: "https://twitter.com/shlokbhakta" },
-  { label: "Email", href: "mailto:shlokbhakta1@gmail.com" },
+const actions = [
+  { label: "resume.pdf", href: "/resume.pdf", primary: true },
+  { label: "email", href: "mailto:shlokbhakta1@gmail.com" },
+  { label: "linkedin", href: "https://linkedin.com/in/shlokbhakta" },
+  { label: "github", href: "https://github.com/Shlok-Bhakta" },
+  { label: "twitter", href: "https://twitter.com/shlokbhakta" },
 ];
 
 const swatches = ["text-red", "text-green", "text-yellow", "text-blue", "text-mauve", "text-teal"];
@@ -41,15 +41,25 @@ function organization(raw: string) {
 }
 ---
 
-<Base title="Shlok Bhakta" currentPath="/">
-  <main class="page">
+<Base title="Shlok Bhakta | Full-stack developer" currentPath="/">
+  <main class="page" id="main">
     <Panel title="shlok@portfolio: ~" class="session">
       <Prompt class="hero-prompt"><span data-type="fastfetch">fastfetch</span></Prompt>
       <div class="fetch">
         <pre class="fetch-art" aria-hidden="true">{art}</pre>
         <div class="fetch-info">
-          <h1 class="accent text-xl">Shlok_Bhakta</h1>
-          <div class="text-overlay0" aria-hidden="true">---------------------</div>
+          <h1>Shlok Bhakta</h1>
+          <p class="fetch-role">Full-stack developer. Computer Science at Texas A&M, class of 2026.</p>
+          <ul class="fetch-actions" aria-label="Resume and contact">
+            {actions.map(({ label, href, primary }) => (
+              <li>
+                <a class:list={["button", { primary }]} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="fetch-rule" aria-hidden="true"></div>
           <dl>
             {info.map(([key, value]) => (
               <div>
@@ -57,18 +67,6 @@ function organization(raw: string) {
                 <dd>{value}</dd>
               </div>
             ))}
-            <div>
-              <dt>Resume:</dt>
-              <dd><a class="link" href="/resume.pdf" target="_blank" rel="noopener">See Resume</a></dd>
-            </div>
-            <div>
-              <dt>Socials:</dt>
-              <dd class="fetch-socials">
-                {socials.map(({ label, href }) => (
-                  <a class="link" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-                ))}
-              </dd>
-            </div>
           </dl>
           <div class="fetch-swatches" aria-hidden="true">
             {swatches.map((color) => <span class={color}>███</span>)}
@@ -83,20 +81,20 @@ function organization(raw: string) {
             {entries.map((entry) => {
               const org = organization(entry.organization);
               return (
-                <li>
-                  <a class="log-entry" href={entry.url} target="_blank" rel="noopener">
-                    <div class="log-head">
-                      <h3 class="log-title">{entry.title}</h3>
-                      <span class="log-org">@ {org.name}</span>
-                      {org.won && <span class="log-award">★ winner</span>}
-                      <span class="log-date">{entry.date}</span>
-                    </div>
-                    <p class="log-body">{entry.description}</p>
-                    {"achievement" in entry && <p class="log-body log-award">{entry.achievement}</p>}
-                    <div class="log-tags">
-                      {entry.tags.map((tag) => <Tag name={tag.name} color={tag.color} icon={tag.icon} />)}
-                    </div>
-                  </a>
+                <li class="log-entry">
+                  <div class="log-head">
+                    <h3 class="log-title">
+                      <a class="stretched" href={entry.url} target="_blank" rel="noopener">{entry.title}</a>
+                    </h3>
+                    <span class="log-org"><span aria-hidden="true">@ </span><span class="sr-only">at </span>{org.name}</span>
+                    {org.won && <span class="log-award"><span aria-hidden="true">★ </span>winner</span>}
+                    <span class="log-date">{entry.date}</span>
+                  </div>
+                  <p class="log-body">{entry.description}</p>
+                  {"achievement" in entry && <p class="log-body log-award">{entry.achievement}</p>}
+                  <ul class="log-tags" aria-label="Built with">
+                    {entry.tags.map((tag) => <li><Tag name={tag.name} color={tag.color} icon={tag.icon} /></li>)}
+                  </ul>
                 </li>
               );
             })}
@@ -110,7 +108,7 @@ function organization(raw: string) {
         <ul class="tree-branches">
           {Object.entries(skillsData).map(([category, skills]) => (
             <li>
-              <h3 class="tree-dir" aria-label={category}>{slug(category)}/</h3>
+              <h3 class="tree-dir"><span class="sr-only">{category}</span><span aria-hidden="true">{slug(category)}/</span></h3>
               <ul class="chips">
                 {skills.map((skill) => (
                   <li>
@@ -126,12 +124,12 @@ function organization(raw: string) {
         </ul>
       </div>
 
-      <Prompt>echo "Thanks for reading!"</Prompt>
-      <p class="text-3xl md:text-4xl font-bold text-subtext0">Thanks for reading!</p>
-      <Prompt class="mt-8!"><a class="link cursor" href="/blog/">cd ~/blog</a></Prompt>
+      <Prompt><span aria-hidden="true">echo "Thanks for reading!"</span></Prompt>
+      <p class="thanks">Thanks for reading!</p>
+      <Prompt class="prompt-next"><a class="link cursor" href="/blog/"><span aria-hidden="true">cd ~/blog</span><span class="sr-only">Read the blog</span></a></Prompt>
     </Panel>
   </main>
-  <p class="secret">nothing to see here...</p>
+  <div class="secret" aria-hidden="true"></div>
 
   <script>
     // On the first visit of a session the hero types its command, then prints
