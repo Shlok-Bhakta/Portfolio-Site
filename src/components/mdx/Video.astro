@@ -1,0 +1,13 @@
+---
+// <Video src="/media/clip.mp4" /> in MDX. Files live in public/media/.
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<video controls preload="metadata" playsinline>
+  <source src={src} type="video/mp4" />
+  Your browser can't play this video. <a href={src}>Download it instead.</a>
+</video>

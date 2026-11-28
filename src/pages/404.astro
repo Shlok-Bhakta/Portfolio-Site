@@ -1,89 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
-import BinaryFluid from "../components/homepage/BinaryFluid.astro";
+import Panel from "../components/Panel.astro";
 ---
 
-<Base title="404 | Shlok Bhakta" description="This page doesn't exist. Good luck finding it!" footer={false} noindex>
-  <main class="lost" data-fluid-stage>
-    <BinaryFluid />
-    <div class="page-frame lost-inner">
-      <p class="lost-cmd mono"><b>~</b> $ cd <span class="lost-path" data-lost-path>/nowhere</span><br /><span>cd: no such file or directory</span></p>
-      <h1>404<span class="dot">.</span></h1>
-      <p class="lost-note">Nothing to see <span class="it">here</span>.</p>
-      <a class="pill solid" href="/">← back home</a>
-    </div>
+<Base title="404 oops... | Shlok Bhakta" description="This page doesn't exist. Good luck finding it!" noindex>
+  <main class="page">
+    <Panel title="404" as="section" color="#f38ba8">
+      <p class="prompt"><b>shlok@portfolio</b>:<i>~</i>$ cd <span class="text-text break-all" data-lost-path>/nowhere</span></p>
+      <p class="text-red break-all">bash: cd: <span data-lost-path>/nowhere</span>: No such file or directory</p>
+      <div class="py-12 text-center">
+        <p class="text-3xl md:text-5xl">Nothing to see here!</p>
+        <h1 class="mt-3 text-4xl md:text-7xl text-red">404 Page not found</h1>
+      </div>
+      <p class="prompt"><b>shlok@portfolio</b>:<i>~</i>$ <a class="link" href="/">cd ~</a></p>
+    </Panel>
   </main>
   <script>
-    // The 404 page is one static file served for every missing URL, so the
-    // path in the fake prompt is filled in by the browser.
+    // One static file answers every missing URL, so the browser fills in the path.
     document.addEventListener("astro:page-load", () => {
-      const target = document.querySelector("[data-lost-path]");
-      if (target) target.textContent = decodeURIComponent(location.pathname);
+      document.querySelectorAll("[data-lost-path]").forEach((target) => {
+        target.textContent = decodeURIComponent(location.pathname);
+      });
     });
   </script>
 </Base>
-
-<style>
-  .lost {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    isolation: isolate;
-    cursor: crosshair;
-  }
-
-  .lost::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse 70% 60% at 15% 85%, var(--ink) 15%, transparent 70%);
-  }
-
-  .lost-inner {
-    padding-bottom: clamp(3rem, 10vh, 6rem);
-  }
-
-  .lost-cmd {
-    margin: 0 0 1.4rem;
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-  }
-
-  .lost-cmd b {
-    color: var(--accent);
-    font-weight: 400;
-  }
-
-  .lost-cmd span:not(.lost-path) {
-    color: var(--faint);
-  }
-
-  h1 {
-    margin: 0;
-    font-size: clamp(6rem, 24vw, 18rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.8;
-  }
-
-  h1 .dot {
-    color: var(--accent);
-  }
-
-  .lost-note {
-    margin: 1.2rem 0 2rem;
-    font-size: clamp(1.6rem, 4vw, 2.6rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-  }
-
-  .lost-note .it {
-    color: var(--accent);
-  }
-</style>

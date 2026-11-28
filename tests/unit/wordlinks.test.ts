@@ -27,8 +27,8 @@ describe("linkWords", () => {
 });
 
 describe("wordPaint", () => {
-  test("passes a single colour through and turns a pair into a gradient", () => {
-    expect(wordPaint("#1D63ED")).toBe("#1D63ED");
+  test("turns one colour or a pair into a gradient", () => {
+    expect(wordPaint("#1D63ED")).toBe("linear-gradient(to right, #1D63ED, #1D63ED)");
     expect(wordPaint("#D93339|#EF41FA")).toBe("linear-gradient(to right, #D93339, #EF41FA)");
   });
 });

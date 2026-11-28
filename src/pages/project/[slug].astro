@@ -1,46 +1,26 @@
 ---
-import { Image } from "astro:assets";
-import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Article from "../../components/Article.astro";
+import Panel from "../../components/Panel.astro";
 import PostCard from "../../components/postCard.astro";
 import { getNotes, getProjects } from "../../lib/content";
-import "../../styles/blog.css";
 
 export async function getStaticPaths() {
   return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
-const { title, thumbnail, postTag } = project.data;
-const { Content } = await render(project);
+const { title, postTag } = project.data;
 const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tags.includes(postTag)) : [];
 ---
 
 <Base title={`${title} | Shlok Bhakta`} description={`${title}, a project by Shlok Bhakta.`} currentPath="/projects/">
-  <main class="article-main page-frame">
-    <header class="article-header">
-      <a class="article-back" href="/projects/"><span aria-hidden="true">←</span> cd ~/projects</a>
-      <p class="article-meta">project</p>
-      <h1>{title}</h1>
-    </header>
-    <figure class="article-hero">
-      <Image
-        src={thumbnail}
-        alt=""
-        widths={[720, 1080, 2160]}
-        sizes="(max-width: 1144px) 100vw, 1080px"
-        transition:name={title}
-        loading="eager"
-      />
-    </figure>
-    <article class="article-body">
-      <Content />
-    </article>
+  <main class="page stack">
+    <Article entry={project} link={`/project/${project.id}/`} back={{ href: "/projects/", label: "cd ../projects" }} />
 
     {relatedNotes.length > 0 && (
-      <section class="related-posts" aria-labelledby="related-title">
-        <h2 class="display-title" id="related-title">Related<sup>{String(relatedNotes.length).padStart(2, "0")}</sup></h2>
-        <ol>
+      <Panel title="Related Posts" as="section" tabOffset="2rem" padding="2rem" class="related-posts">
+        <ol class="card-grid">
           {relatedNotes.map((note) => (
             <li>
               <PostCard
@@ -48,15 +28,13 @@ const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tag
                 tags={note.data.tags}
                 date={note.data.date}
                 image={note.data.thumbnail}
+                color={note.data.color}
                 link={`/post/${note.id}/`}
               />
             </li>
           ))}
         </ol>
-      </section>
+      </Panel>
     )}
   </main>
-  <script>
-    import "../../lib/addcopy";
-  </script>
 </Base>

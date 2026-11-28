@@ -1,35 +1,30 @@
 ---
 import Base from "../layouts/Base.astro";
+import Panel from "../components/Panel.astro";
 import PostCard from "../components/postCard.astro";
 import { getNotes } from "../lib/content";
-import "../styles/collection.css";
 
 const notes = await getNotes();
 ---
 
-<Base
-  title="Notes | Shlok Bhakta"
-  description="Shlok Bhakta's notes on software and the homelab."
-  currentPath="/blog/"
->
-  <main class="collection-main page-frame">
-    <header class="collection-header">
-      <p class="collection-prompt mono"><b>~</b> $ ls -t ~/notes</p>
-      <h1 class="display-title">Notes<sup>{String(notes.length).padStart(2, "0")}</sup></h1>
-    </header>
-    <ol class="collection-list">
-      {notes.map((note, index) => (
-        <li class="reveal">
-          <PostCard
-            title={note.data.title}
-            tags={note.data.tags}
-            date={note.data.date}
-            image={note.data.thumbnail}
-            link={`/post/${note.id}/`}
-            index={index}
-          />
-        </li>
-      ))}
-    </ol>
+<Base title="Blog | Shlok Bhakta" description="Shlok Bhakta's blog. Notes on software and the homelab." currentPath="/blog/">
+  <main class="page">
+    <Panel title="Blog" as="section" tabOffset="2rem" padding="2rem">
+      <h1 class="sr-only">Blog</h1>
+      <ol class="card-grid">
+        {notes.map((note) => (
+          <li>
+            <PostCard
+              title={note.data.title}
+              tags={note.data.tags}
+              date={note.data.date}
+              image={note.data.thumbnail}
+              color={note.data.color}
+              link={`/post/${note.id}/`}
+            />
+          </li>
+        ))}
+      </ol>
+    </Panel>
   </main>
 </Base>

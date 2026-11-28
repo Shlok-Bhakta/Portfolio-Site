@@ -1,45 +1,19 @@
 ---
-import { Image } from "astro:assets";
-import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { formatDate, getNotes } from "../../lib/content";
-import "../../styles/blog.css";
+import Article from "../../components/Article.astro";
+import { getNotes } from "../../lib/content";
 
 export async function getStaticPaths() {
   return (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }));
 }
 
 const { note } = Astro.props;
-const { title, date, thumbnail } = note.data;
-const { Content } = await render(note);
 ---
 
-<Base title={`${title} | Shlok Bhakta`} description={`${title}, a note by Shlok Bhakta.`} currentPath="/blog/">
-  <main class="article-main page-frame">
-    <header class="article-header">
-      <a class="article-back" href="/blog/"><span aria-hidden="true">←</span> cd ~/notes</a>
-      <p class="article-meta">{formatDate(date, "long")}</p>
-      <h1>{title}</h1>
-    </header>
-    <figure class="article-hero">
-      <Image
-        src={thumbnail}
-        alt=""
-        widths={[720, 1080, 2160]}
-        sizes="(max-width: 1144px) 100vw, 1080px"
-        transition:name={title}
-        loading="eager"
-      />
-    </figure>
-    <article class="article-body">
-      <Content />
-    </article>
-    <footer class="article-footer">
-      <p>Thanks for <span class="it">reading</span></p>
-      <a class="pill" href="/blog/">more notes →</a>
-    </footer>
+<Base title={`${note.data.title} | Shlok Bhakta`} description={`${note.data.title}, a note by Shlok Bhakta.`} currentPath="/blog/">
+  <main class="page">
+    <Article entry={note} link={`/post/${note.id}/`} back={{ href: "/blog/", label: "cd ../blog" }}>
+      <img class="article-thanks" src="/ReadingThanks.svg" alt="Thanks for reading!" loading="lazy" />
+    </Article>
   </main>
-  <script>
-    import "../../lib/addcopy";
-  </script>
 </Base>

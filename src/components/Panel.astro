@@ -1,0 +1,28 @@
+---
+// The site's building block: a bordered box with its title sitting on the top
+// edge, like a window in a tiling terminal. The title scrambles for a moment
+// on hover and the border lights up near the cursor (both wired in Base.astro).
+interface Props {
+  title?: string;
+  /** Border glow and title colour. Defaults to this visit's accent. */
+  color?: string;
+  tabOffset?: string;
+  padding?: string;
+  as?: "section" | "div" | "article";
+  class?: string;
+}
+
+const { title, color, tabOffset, padding, as: Tag = "div", class: className } = Astro.props;
+const style = [
+  color && `--panel-color: ${color}`,
+  tabOffset && `--panel-tab-offset: ${tabOffset}`,
+  padding && `--panel-padding: ${padding}`,
+]
+  .filter(Boolean)
+  .join("; ");
+---
+
+<Tag class:list={["panel", className]} style={style || undefined} data-panel>
+  {title && <div class="panel-tab" data-glitch>{title}</div>}
+  <div class="panel-body"><slot /></div>
+</Tag>

@@ -1,337 +1,254 @@
-.article-main {
-  padding-block: clamp(8rem, 14vw, 11rem) clamp(4rem, 8vw, 6rem);
-}
+@reference "./global.css";
 
-.article-header,
-.article-body,
-.article-footer {
-  width: min(100%, 760px);
+/* Rendered Markdown inside a note or project. */
+
+.article {
+  width: min(100%, 80ch);
   margin-inline: auto;
+  line-height: 1.75;
+  overflow-wrap: break-word;
 }
 
-.article-back {
-  display: inline-flex;
-  gap: 0.55rem;
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.article-back:hover {
-  color: var(--accent);
-}
-
-.article-meta {
-  margin: 0;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.article-header h1 {
-  margin: 1.2rem 0 0;
-  color: var(--paper);
-  font-size: clamp(2.8rem, 7.5vw, 6.2rem);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 0.92;
-  text-wrap: balance;
-}
-
-.article-hero {
-  width: min(100%, 1080px);
-  margin: clamp(3rem, 7vw, 5rem) auto;
-}
-
-.article-hero img {
-  width: 100%;
-  height: auto;
-  max-height: 620px;
-  display: block;
-  object-fit: cover;
-  border-radius: 20px;
-  background: var(--ink-raised);
-}
-
-.article-body {
-  color: #d9d6e3;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.8;
-}
-
-.article-body > :first-child {
+.article > :first-child {
   margin-top: 0;
 }
 
-.article-body h1,
-.article-body h2,
-.article-body h3,
-.article-body h4,
-.article-body h5,
-.article-body h6,
-.markdown-body h1,
-.markdown-body h2,
-.markdown-body h3,
-.markdown-body h4,
-.markdown-body h5,
-.markdown-body h6 {
-  color: var(--paper);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+.article h1,
+.article h2,
+.article h3,
+.article h4,
+.article h5,
+.article h6 {
+  margin: 2.5rem 0 0.75rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-.article-body h1,
-.markdown-body h1 {
-  margin: 4.5rem 0 1.5rem;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+.article h1 {
+  color: var(--color-red);
+  font-size: clamp(2rem, 6vw, 3.25rem);
 }
 
-.article-body h2,
-.markdown-body h2 {
-  margin: 4rem 0 1.25rem;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+.article h2 {
+  color: var(--color-peach);
+  font-size: clamp(1.6rem, 4.5vw, 2.25rem);
 }
 
-.article-body h3,
-.markdown-body h3 {
-  margin: 3rem 0 1rem;
-  font-size: clamp(1.35rem, 3vw, 1.9rem);
+.article h3 {
+  color: var(--color-green);
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
 }
 
-.article-body h4,
-.article-body h5,
-.article-body h6,
-.markdown-body h4,
-.markdown-body h5,
-.markdown-body h6 {
-  margin: 2.5rem 0 1rem;
-  font-size: 1.15rem;
+.article h4 {
+  color: var(--color-sky);
+  font-size: 1.35rem;
 }
 
-.article-body p,
-.markdown-body p {
-  margin: 1.4rem 0;
+.article h5,
+.article h6 {
+  color: var(--color-blue);
+  font-size: 1.1rem;
 }
 
-.article-body a,
-.markdown-body a {
-  color: var(--paper) !important;
-  background: none !important;
-  border: 0 !important;
-  border-image: none !important;
-  text-decoration: underline !important;
-  text-decoration-color: var(--faint) !important;
-  text-decoration-thickness: 1px !important;
-  text-underline-offset: 0.2em;
+.article p {
+  margin: 1.1rem 0;
 }
 
-.article-body a:hover,
-.markdown-body a:hover {
-  color: var(--accent) !important;
-  text-decoration-color: var(--accent) !important;
+.article ul,
+.article ol {
+  margin: 1.1rem 0;
+  padding-left: 1.5rem;
 }
 
-/* Tech names linked by src/lib/wordlinks.ts take their brand colour on hover. */
-.article-body a.word-link:hover {
-  color: transparent !important;
-  background: var(--word) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
+.article ul {
+  list-style: disc;
 }
 
-.article-body ul,
-.article-body ol,
-.markdown-body ul,
-.markdown-body ol {
-  margin: 1.5rem 0;
-  padding-left: 1.4rem;
+.article ol {
+  list-style: decimal;
 }
 
-.article-body li,
-.markdown-body li {
-  margin: 0.45rem 0;
-  padding-left: 0.35rem;
+.article li {
+  margin: 0.35rem 0;
 }
 
-.article-body li::marker,
-.markdown-body li::marker {
+.article li::marker {
   color: var(--accent);
 }
 
-.article-body blockquote,
-.markdown-body blockquote {
-  margin: 2rem 0;
-  padding: 0.15rem 0 0.15rem 1.4rem;
-  color: var(--muted-bright);
-  font-family: var(--font-serif);
-  font-size: 1.3em;
-  font-style: italic;
-  line-height: 1.5;
-  border-left: 2px solid var(--accent);
+.article a {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.article-body img,
-.markdown-body img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 2.5rem auto;
-  border-radius: 12px;
+.article a:hover {
+  color: var(--accent);
 }
 
-.article-body code,
-.markdown-body code,
-.carta-renderer code {
-  padding: 0.16em 0.38em;
-  color: #ece8f4;
-  background: #17151f;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  font-family: var(--font-mono);
-  font-size: 0.88em;
-}
-
-.article-body pre,
-.markdown-body pre {
-  position: relative;
-  margin: 2rem 0;
-  padding: 1.4rem;
-  overflow-x: auto;
-  background: #100e16 !important;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  line-height: 1.55;
-}
-
-.article-body pre code,
-.markdown-body pre code {
-  display: block;
-  padding: 0;
-  background: transparent;
-  border: 0;
+/* Tech names linked by src/lib/wordlinks.ts: underlined in the brand's colour, filled with it on hover. */
+.article a.word-link {
   color: inherit;
-  font-size: 0.84rem;
+  text-decoration: none;
+  padding-bottom: 1px;
+  background-image: var(--word);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 2px;
 }
 
-.article-body table,
-.markdown-body table {
+.article a.word-link:hover {
+  color: transparent;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.article blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1rem;
+  color: var(--color-subtext1);
+  background: var(--color-base);
+  border-left: 4px solid var(--color-blue);
+}
+
+.article img,
+.article video {
+  display: block;
+  width: auto;
+  max-width: min(100%, 40rem);
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 6px;
+}
+
+.article video {
   width: 100%;
-  margin: 2rem 0;
-  border-collapse: collapse;
-  font-size: 0.95rem;
+  border: 1px solid var(--color-surface1);
 }
 
-.article-body th,
-.article-body td,
-.markdown-body th,
-.markdown-body td {
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--line-bright);
+.article hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px dashed var(--color-overlay0);
+}
+
+.article table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.article th,
+.article td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-surface1);
   text-align: left;
 }
 
-.article-body th,
-.markdown-body th {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.article th {
+  color: var(--accent);
+  background: var(--color-mantle);
   font-weight: 400;
 }
 
-.article-body hr,
-.markdown-body hr {
-  margin: 4rem 0;
-  border: 0;
-  border-top: 1px solid var(--line-bright);
+.article :not(pre) > code {
+  padding: 0.1em 0.4em;
+  color: var(--color-text);
+  font-size: 0.92em;
+  background: var(--color-surface0);
+  border-radius: 4px;
 }
 
-.article-body [data-chars-id],
-.markdown-body [data-chars-id] {
-  color: inherit !important;
-  background: none !important;
-  border: 0 !important;
-  font-weight: inherit !important;
-  text-decoration: none !important;
+.article pre {
+  position: relative;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  background: var(--color-crust) !important;
+  border: 1px solid var(--color-surface1);
 }
 
-.article-body [style*="border-bottom"],
-.markdown-body [style*="border-bottom"] {
-  border-bottom: 0 !important;
-  border-image: none !important;
+.article pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 2.5rem;
 }
 
 .copy-button {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 32px;
-  height: 32px;
+  top: 0.5rem;
+  right: 0.5rem;
   display: grid;
   place-items: center;
-  padding: 0;
-  border: 1px solid var(--line-bright);
-  border-radius: 8px;
-  background: var(--ink-raised);
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-mantle);
+  border: 1px solid var(--color-surface1);
+  opacity: 0.55;
+  transition: opacity 150ms, border-color 150ms;
 }
 
-.copy-icon {
-  width: 16px !important;
-  height: 16px !important;
-  margin: 0 !important;
+.article pre:hover .copy-button,
+.copy-button:focus-visible {
+  opacity: 1;
+  border-color: var(--accent);
 }
 
-.article-footer {
-  margin-top: clamp(5rem, 10vw, 8rem);
-  padding-top: clamp(3rem, 6vw, 4rem);
-  border-top: 1px solid var(--line);
-  text-align: center;
-}
-
-.article-footer p {
-  margin: 0 0 2rem;
-  font-size: clamp(2.6rem, 7vw, 4.8rem);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 0.95;
-}
-
-.article-footer .it {
-  color: var(--accent);
-  letter-spacing: -0.02em;
-}
-
-.related-posts {
-  width: min(100%, 1080px);
-  margin: clamp(6rem, 12vw, 9rem) auto 0;
-}
-
-.related-posts > h2 {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.related-posts ol {
+.article .copy-icon {
+  width: 1rem;
+  height: 1rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
+  border-radius: 0;
 }
 
-.related-posts li {
-  border-bottom: 1px solid var(--line);
+/* <Gallery> in MDX: two columns of photos */
+.article .gallery {
+  columns: 2;
+  column-gap: 1rem;
+  width: min(100%, 44rem);
+  margin: 1.75rem auto;
 }
 
-@media (max-width: 540px) {
-  .article-back {
-    margin-bottom: 2.5rem;
-  }
+.article .gallery p {
+  margin: 0;
+}
 
-  .article-body pre,
-  .markdown-body pre {
-    margin-inline: -1rem;
-    border-inline: 0;
-    border-radius: 0;
-  }
+.article .gallery img {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 1rem;
+  border-radius: 10px;
+  break-inside: avoid;
+}
+
+/* ---------- article page chrome ---------- */
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.article-hero {
+  display: block;
+  width: min(100%, 48rem);
+  height: auto;
+  margin: 1.5rem auto 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
+.article-thanks {
+  display: block;
+  width: min(100%, 32rem);
+  margin: 3rem auto 0;
+  opacity: 0.8;
 }

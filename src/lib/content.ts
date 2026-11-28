@@ -15,7 +15,5 @@ export async function getProjects() {
 
 /** Frontmatter dates are plain calendar days, so format them without a timezone shift. */
 export function formatDate(date: Date, month: "short" | "long" = "short") {
-  return date
-    .toLocaleDateString("en-US", { year: "numeric", month, day: "numeric", timeZone: "UTC" })
-    .toLowerCase();
+  return date.toLocaleDateString("en-US", { year: "numeric", month, day: "numeric", timeZone: "UTC" });
 }

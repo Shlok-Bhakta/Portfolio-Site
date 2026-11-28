@@ -19,21 +19,24 @@ Scripts run Astro under Bun (`bunx --bun astro`), so no Node install is needed.
 
 ## Architecture
 
-- `astro.config.mjs` - `output: "static"`, the Markdown pipeline, and redirects (including old PocketBase URLs, read from each entry's `legacyId`)
+- `astro.config.mjs` - `output: "static"`, MDX, the Markdown pipeline, and redirects (including old PocketBase URLs, read from each entry's `legacyId`)
 - `src/content.config.ts` - the `notes` and `projects` collections and their frontmatter schema
-- `src/content/notes/<slug>/index.md`, `src/content/projects/<slug>/index.md` - content. The folder name is the URL slug. Each folder holds its own `thumbnail.*`
+- `src/content/notes/<slug>/index.mdx`, `src/content/projects/<slug>/index.mdx` - content. The folder name is the URL slug. Each folder holds its own `thumbnail.*` and any images the entry uses
 - `src/lib/content.ts` - `getNotes()`, `getProjects()` (newest first, drafts hidden in production), `formatDate()`
 - `src/lib/wordlinks.ts` + `src/data/wordlinks.json` - rehype plugin that links tech names in prose to their homepage
-- `public/media/` - video and images referenced from raw HTML inside Markdown
-- `/src/layouts/Base.astro` - Shared page shell: fonts, meta, nav, footer, per-visit accent colour, scroll reveals
-- `/src/components/` - `homepage/BinaryFluid.astro` (canvas "binary fluid", used on the homepage hero and 404), `navbar.astro`, `footer.astro`, `postCard.astro`
-- `/src/lib/accent.ts` - Catppuccin accent palette. An inline script in `Base.astro` picks one per visit in the browser and keeps it in an `accent` cookie
-- `/src/styles/` - `global.css` (tokens + shared chrome), `homepage.css`, `collection.css`, `blog.css` (article body)
+- `src/data/tags.json` - colour and icon for each post tag. `src/data/experience.json` and `skills.json` feed the homepage
+- `public/icons/` - tag and tech icons, stored locally (do not hotlink icon APIs). `public/media/` - video
+- `src/layouts/Base.astro` - page shell: meta, navbar, per-visit accent colour, and the one script that drives the panel glow, title glitch and mobile menu
+- `src/components/Panel.astro` - the bordered box with a title tab that everything sits in. Server-rendered; works without JavaScript
+- `src/components/Article.astro` - body of a note or project page; passes the MDX components (`mdx/Gallery.astro`, `mdx/Video.astro`) to the content
+- `src/components/navbar.astro`, `Tag.astro`, `postCard.astro`
+- `src/lib/accent.ts` - Catppuccin accent palette. An inline script in `Base.astro` picks one per visit in the browser and keeps it in an `accent` cookie
+- `src/styles/global.css` (theme tokens, navbar, panel, tag, card, hero), `blog.css` (rendered article)
 
 **Routing**:
-- `/` - Homepage: binary-fluid hero, experience, hackathons, personal projects (from `src/data/experience.json`)
+- `/` - Homepage: neofetch-style welcome card, experience, skills
 - `/blog/` - Notes listing
-- `/projects/` - Projects archive
+- `/projects/` - Projects listing
 - `/post/<slug>/` - A note
 - `/project/<slug>/` - A project, with related notes (notes tagged with the project's `postTag`)
 - `404.html` - one static page for every missing URL; the path in its prompt is filled in client-side
@@ -42,12 +45,13 @@ Everything must stay prerenderable. Do not add an adapter, middleware, API route
 
 ## Design System
 
-Minimal dark layout with a terminal flavour:
-- Colors: near-black `--ink` background, `--paper` text, one Catppuccin `--accent` per visit (footer dot cycles it)
-- Type: Inter Variable (headings/body), Instrument Serif italic (display titles, accents), CaskaydiaCove mono (labels, prompts)
-- Keep subtext to a minimum: big titles, short mono meta, no paragraphs of description on listing pages
-- Shared classes in `global.css`: `.pill`, `.display-title` (serif italic title with a mono `<sup>` count), `.it`, `.reveal`
-- Tailwind's Catppuccin utility names still exist (neutrals retuned to the palette above); avoid naming custom classes after Tailwind utilities (e.g. `outline`)
+A terminal look in Catppuccin Mocha. This is the design Shlok wants; a minimal "binary fluid" redesign was tried in late 2026 and rejected.
+
+- One typeface: CaskaydiaCove Nerd Font (`public/fonts/CaskCov.woff2`) for everything
+- Dark `crust` page with the tiled `TileBG.webp` pattern; content sits in `Panel`s (1px `overlay1` border, title tab on the top edge)
+- One accent per visit (`--accent`) colours the logo, headings and hover states. Skill panels and post cards carry their own colour
+- Terminal vocabulary in the chrome: `./blog`, `cd ../blog`, shell prompts, neofetch layout
+- Keep utility names from the Catppuccin palette (`bg-mantle`, `text-subtext0`, ...), defined in `@theme` in `global.css`
 
 ## Deployment
 
