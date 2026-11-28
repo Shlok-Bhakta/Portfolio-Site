@@ -71,3 +71,7 @@ Push to `main`. `.github/workflows/cicd.yaml` runs unit tests, builds, runs Play
 ## Writing
 
 Site copy and notes are in Shlok's own voice. No em dashes, no marketing phrasing.
+
+## Posts and projects are human-written only
+
+Everything under `src/content/` (blog posts and project pages) is Shlok's own writing. Do not write, rewrite, reword, add, remove or hide entries there, even when asked to "update the projects" or "clean up the copy": those requests mean the homepage (`src/pages/index.astro`, `src/data/experience.json`, `src/data/skills.json`). Format-only changes needed to keep a page building (such as swapping an HTML tag for an MDX component) are fine. If a test fails because of something in a post, change the test, not the post.
