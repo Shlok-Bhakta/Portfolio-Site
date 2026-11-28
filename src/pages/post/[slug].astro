@@ -11,8 +11,8 @@ const { note } = Astro.props;
 ---
 
 <Base title={`${note.data.title} | Shlok Bhakta`} description={`${note.data.title}, a note by Shlok Bhakta.`} currentPath="/blog/">
-  <main class="page">
-    <Article entry={note} link={`/post/${note.id}/`} back={{ href: "/blog/", label: "cd ../blog" }}>
+  <main class="page page-narrow" id="main">
+    <Article entry={note} link={`/post/${note.id}/`} section="blog">
       <img class="article-thanks" src="/ReadingThanks.svg" alt="Thanks for reading!" loading="lazy" />
     </Article>
   </main>

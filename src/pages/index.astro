@@ -1,25 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
 import Panel from "../components/Panel.astro";
+import Prompt from "../components/Prompt.astro";
 import Tag from "../components/Tag.astro";
 import experienceData from "../data/experience.json";
 import skillsData from "../data/skills.json";
 
 const info = [
-  ["Languages", "JavaScript, Python, Java, C++"],
-  ["Profession", "Full Stack Development"],
-  ["Location", "College Station, TX"],
-  ["Education", "Texas A&M University (2026)"],
-  ["Degree", "B.A. Computer Science"],
-  ["Minor", "Cybersecurity Minor"],
-  ["Locale", "English (US) - Fluent"],
+  ["Languages", "Python, TypeScript, JavaScript, Java, C++"],
+  ["Location", "Fort Worth, TX"],
+  ["Minor", "Cybersecurity"],
+  ["Hackathons", "5 awards, 2nd overall at TAMUhack 2026"],
 ];
 
-const socials = [
-  { label: "GitHub", href: "https://github.com/Shlok-Bhakta" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/shlokbhakta" },
-  { label: "Twitter", href: "https://twitter.com/shlokbhakta" },
-  { label: "Email", href: "mailto:shlokbhakta1@gmail.com" },
+const actions = [
+  { label: "resume.pdf", href: "/resume.pdf", primary: true },
+  { label: "email", href: "mailto:shlokbhakta1@gmail.com" },
+  { label: "linkedin", href: "https://linkedin.com/in/shlokbhakta" },
+  { label: "github", href: "https://github.com/Shlok-Bhakta" },
+  { label: "twitter", href: "https://twitter.com/shlokbhakta" },
 ];
 
 const swatches = ["text-red", "text-green", "text-yellow", "text-blue", "text-mauve", "text-teal"];
@@ -30,17 +29,34 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
 ██╔══██║██║  ██║  ████╔═████║ ██║  ██║  ╚██╔╝
 ██║  ██║╚█████╔╝  ╚██╔╝ ╚██╔╝ ██████╔╝   ██║
 ╚═╝  ╚═╝ ╚════╝    ╚═╝   ╚═╝  ╚═════╝    ╚═╝`;
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Entries show in the order they are written in experience.json: strongest and newest first.
+const sections = Object.entries(experienceData).map(([category, entries]) => ({ category, entries }));
+
+const external = (href: string) => href.startsWith("http");
 ---
 
-<Base title="Shlok Bhakta" currentPath="/">
-  <main class="page stack">
-    <Panel title="Welcome" as="section">
-      <p class="prompt mb-5"><b>shlok@portfolio</b>:<i>~</i>$ fastfetch</p>
+<Base title="Shlok Bhakta | Software developer" currentPath="/">
+  <main class="page" id="main">
+    <Panel title="shlok@portfolio: ~" class="session">
+      <Prompt class="hero-prompt"><span data-type="fastfetch">fastfetch</span></Prompt>
       <div class="fetch">
         <pre class="fetch-art" aria-hidden="true">{art}</pre>
         <div class="fetch-info">
-          <h1 class="accent text-xl">Shlok_Bhakta</h1>
-          <div class="text-subtext1" aria-hidden="true">---------------------</div>
+          <h1>Shlok Bhakta</h1>
+          <p class="fetch-role">Software developer at American Airlines. B.S. Computer Science, Texas A&M, 2026.</p>
+          <ul class="fetch-actions" aria-label="Resume and contact">
+            {actions.map(({ label, href, primary }) => (
+              <li>
+                <a class:list={["button", { primary }]} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="fetch-rule" aria-hidden="true"></div>
           <dl>
             {info.map(([key, value]) => (
               <div>
@@ -48,73 +64,103 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
                 <dd>{value}</dd>
               </div>
             ))}
-            <div>
-              <dt>Resume:</dt>
-              <dd><a class="link" href="/resume.pdf" target="_blank" rel="noopener">See Resume</a></dd>
-            </div>
-            <div>
-              <dt>Socials:</dt>
-              <dd>
-                <ul class="mt-1 ml-4 grid gap-1">
-                  {socials.map(({ label, href }) => (
-                    <li><a class="link" href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
           </dl>
           <div class="fetch-swatches" aria-hidden="true">
             {swatches.map((color) => <span class={color}>███</span>)}
           </div>
         </div>
       </div>
-    </Panel>
 
-    <Panel title="Experience" as="section">
-      {Object.entries(experienceData).map(([category, entries], index) => (
-        <div class:list={{ "mt-10": index > 0 }}>
-          <h2 class="accent text-2xl mb-6">{category}</h2>
-          <div class="grid gap-7">
+      {sections.map(({ category, entries }) => (
+        <>
+          <Prompt as="h2" label={category}>cat {slug(category)}.log</Prompt>
+          <ol class="log">
             {entries.map((entry) => (
-              <a class="lift" href={entry.url} target="_blank" rel="noopener">
-                <Panel title={entry.title}>
-                  <p>{entry.date} | [{entry.organization}]</p>
-                  <div class="flex flex-wrap gap-2 my-2">
-                    {entry.tags.map((tag) => <Tag name={tag.name} color={tag.color} icon={tag.icon} />)}
+                <li class="log-entry">
+                  <div class="log-head">
+                    <h3 class="log-title">{entry.title}</h3>
+                    <span class="log-org"><span aria-hidden="true">@ </span><span class="sr-only">at </span>{entry.organization}</span>
+                    {"award" in entry && <span class="log-award"><span aria-hidden="true">★ </span><span class="sr-only">Award: </span>{entry.award}</span>}
+                    <span class="log-date">{entry.date}</span>
                   </div>
-                  <p class="text-subtext0">{entry.description}</p>
-                  {"achievement" in entry && <p class="mt-2 text-subtext0">{entry.achievement}</p>}
-                </Panel>
-              </a>
+                  <p class="log-body">{entry.description}</p>
+                  <ul class="log-tags" aria-label="Built with">
+                    {entry.tags.map((tag) => <li><Tag name={tag.name} color={tag.color} icon={tag.icon} /></li>)}
+                  </ul>
+                  {entry.links.length > 0 && (
+                    <ul class="log-links" aria-label={`${entry.title} links`}>
+                      {entry.links.map((link) => (
+                        <li>
+                          <a class="button" href={link.href} target={external(link.href) ? "_blank" : undefined} rel={external(link.href) ? "noopener" : undefined} aria-label={`${entry.title} ${link.label}`}>
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
             ))}
-          </div>
-        </div>
+          </ol>
+        </>
       ))}
-    </Panel>
 
-    <Panel title="Skills & Technologies" as="section">
-      {Object.entries(skillsData).map(([category, skills], index) => (
-        <div class:list={{ "mt-8": index > 0 }}>
-          <h2 class="accent text-lg font-semibold mb-5">{category}</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6">
-            {skills.map((skill) => (
-              <a class="lift" href={skill.url} target="_blank" rel="noopener noreferrer">
-                <Panel title={skill.name} color={skill.color} tabOffset="0.4rem" padding="1.75rem 1rem 1.25rem">
-                  <img class="mx-auto h-9 w-9 object-contain" src={skill.icon} alt="" width="36" height="36" loading="lazy" />
-                </Panel>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
-    </Panel>
-
-    <Panel title="Bye 👋" as="section">
-      <div class="py-4 text-center">
-        <p class="text-4xl font-bold text-subtext0">Thanks for Reading!</p>
-        <p class="mt-8"><a class="link" href="/blog/">Check out my blog</a></p>
+      <Prompt as="h2" label="Skills and technologies">tree skills/</Prompt>
+      <div class="tree">
+        <p class="tree-root" aria-hidden="true">skills/</p>
+        <ul class="tree-branches">
+          {Object.entries(skillsData).map(([category, skills]) => (
+            <li>
+              <h3 class="tree-dir"><span class="sr-only">{category}</span><span aria-hidden="true">{slug(category)}/</span></h3>
+              <ul class="chips">
+                {skills.map((skill) => (
+                  <li>
+                    <span class="chip" style={`--chip: ${skill.color}`}>
+                      <img src={skill.icon} alt="" width="22" height="22" loading="lazy" />
+                      {skill.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <Prompt><span aria-hidden="true">echo "Thanks for reading!"</span></Prompt>
+      <p class="thanks">Thanks for reading!</p>
+      <Prompt class="prompt-next"><a class="link cursor" href="/blog/"><span aria-hidden="true">cd ~/blog</span><span class="sr-only">Read the blog</span></a></Prompt>
     </Panel>
   </main>
-  <p class="secret">nothing to see here...</p>
+  <div class="secret" aria-hidden="true"></div>
+
+  <script>
+    // On the first visit of a session the hero types its command, then prints
+    // the output. Skipped for reduced motion and on later page views.
+    document.addEventListener("astro:page-load", () => {
+      const command = document.querySelector<HTMLElement>("[data-type]");
+      const prompt = command?.closest(".prompt");
+      if (!command || !prompt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("typed")) return;
+        sessionStorage.setItem("typed", "1");
+      } catch {
+        return;
+      }
+      const text = command.dataset.type ?? "";
+      const panel = prompt.parentElement;
+      panel?.classList.add("typing");
+      command.classList.add("cursor");
+      command.textContent = "";
+      let index = 0;
+      const timer = setInterval(() => {
+        command.textContent = text.slice(0, ++index);
+        if (index < text.length) return;
+        clearInterval(timer);
+        setTimeout(() => {
+          command.classList.remove("cursor");
+          panel?.classList.remove("typing");
+        }, 220);
+      }, 55);
+    });
+  </script>
 </Base>

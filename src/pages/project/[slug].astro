@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Article from "../../components/Article.astro";
-import Panel from "../../components/Panel.astro";
+import Prompt from "../../components/Prompt.astro";
 import PostCard from "../../components/postCard.astro";
 import { getNotes, getProjects } from "../../lib/content";
 
@@ -15,26 +15,28 @@ const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tag
 ---
 
 <Base title={`${title} | Shlok Bhakta`} description={`${title}, a project by Shlok Bhakta.`} currentPath="/projects/">
-  <main class="page stack">
-    <Article entry={project} link={`/project/${project.id}/`} back={{ href: "/projects/", label: "cd ../projects" }} />
-
-    {relatedNotes.length > 0 && (
-      <Panel title="Related Posts" as="section" tabOffset="2rem" padding="2rem" class="related-posts">
-        <ol class="card-grid">
-          {relatedNotes.map((note) => (
-            <li>
-              <PostCard
-                title={note.data.title}
-                tags={note.data.tags}
-                date={note.data.date}
-                image={note.data.thumbnail}
-                color={note.data.color}
-                link={`/post/${note.id}/`}
-              />
-            </li>
-          ))}
-        </ol>
-      </Panel>
-    )}
+  <main class="page page-narrow" id="main">
+    <Article entry={project} link={`/project/${project.id}/`} section="projects">
+      {relatedNotes.length > 0 && (
+        <section class="related-posts">
+          <Prompt as="h2" path="~/blog" label="Related posts">grep -l "{postTag}" *</Prompt>
+          <ol class="tile-grid">
+            {relatedNotes.map((note) => (
+              <li>
+                <PostCard
+                  title={note.data.title}
+                  tags={note.data.tags}
+                  date={note.data.date}
+                  image={note.data.thumbnail}
+                  color={note.data.color}
+                  link={`/post/${note.id}/`}
+                  heading="h3"
+                />
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </Article>
   </main>
 </Base>

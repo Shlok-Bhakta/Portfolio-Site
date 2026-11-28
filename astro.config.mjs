@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
+import rehypeShiftHeadings from "./src/lib/headings";
 import rehypeWordLinks from "./src/lib/wordlinks";
 
 // Posts and projects used to live in PocketBase at /post/<record id> and
@@ -18,7 +19,8 @@ function legacyRedirects() {
       const frontmatter = readFileSync(file, "utf8").split("\n---")[0];
       const id = frontmatter.match(/^legacyId: (\S+)$/m)?.[1];
       const title = frontmatter.match(/^title: "?(.+?)"?$/m)?.[1];
-      if (!id) continue;
+      // drafts are not published, so there is nothing to redirect to
+      if (!id || /^draft: true$/m.test(frontmatter)) continue;
       redirects[route === "post" ? `/post/${id}` : `/project/${id}-${title}`] = `/${route}/${slug}/`;
     }
   }
@@ -37,7 +39,7 @@ export default defineConfig({
   },
   markdown: {
     // Posts are written plainly: keep straight quotes and "--" as typed.
-    processor: unified({ smartypants: false, rehypePlugins: [rehypeWordLinks] }),
+    processor: unified({ smartypants: false, rehypePlugins: [rehypeShiftHeadings, rehypeWordLinks] }),
     shikiConfig: { theme: "catppuccin-mocha" },
   },
   vite: {

@@ -1,22 +1,25 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import Navbar from "../components/navbar.astro";
-import { ACCENTS, ACCENT_COOKIE } from "../lib/accent";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
+  /** Path of a 1200x630 image for link previews. */
+  image?: string;
   currentPath?: string;
   noindex?: boolean;
 }
 
 const {
   title,
-  description = "Shlok Bhakta's site. I'm a developer at Texas A&M who likes web dev, CI/CD and running too many things on a homelab.",
+  description = "Shlok Bhakta is a software developer at American Airlines with a B.S. in Computer Science from Texas A&M. Work experience, hackathon wins, projects, resume and blog.",
+  image = "/og.png",
   currentPath,
   noindex = false,
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -26,32 +29,24 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Shlok Bhakta" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#11111b" />
+    <meta name="theme-color" content="#cba6f7" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shlok Bhakta" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/CaskCov.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
-    <script is:inline define:vars={{ ACCENTS, ACCENT_COOKIE }}>
-      // Pick this visit's accent before first paint: reuse the cookie if there
-      // is one, otherwise roll a new colour. Page transitions swap <html>'s
-      // attributes for the incoming page's, so put the accent back after each.
-      (function () {
-        const names = Object.keys(ACCENTS);
-        function applyAccent() {
-          const saved = document.cookie.match(new RegExp("(?:^|; )" + ACCENT_COOKIE + "=([^;]+)"));
-          const name = saved && saved[1] in ACCENTS ? saved[1] : names[Math.floor(Math.random() * names.length)];
-          document.documentElement.dataset.accent = name;
-          document.documentElement.style.setProperty("--accent", ACCENTS[name]);
-          document.cookie = ACCENT_COOKIE + "=" + name + "; path=/; SameSite=Lax";
-        }
-        applyAccent();
-        document.addEventListener("astro:after-swap", applyAccent);
-      })();
-    </script>
     <slot name="head" />
     <ClientRouter />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Navbar currentPath={currentPath} />
     <slot />
 
@@ -111,7 +106,6 @@ const {
         if (glitching.has(tab) || reduceMotion.matches) return;
         const original = tab.dataset.text ?? tab.textContent ?? "";
         tab.dataset.text = original;
-        tab.setAttribute("aria-label", original);
         glitching.add(tab);
         let frame = 0;
         const step = () => {
@@ -131,19 +125,25 @@ const {
         requestAnimationFrame(step);
       }
 
+      // The status bar's clock, in tmux's default format: 14:05 28-Nov-26
+      function tickClock() {
+        const clock = document.querySelector("[data-clock]");
+        if (!clock) return;
+        const now = new Date();
+        const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        const month = now.toLocaleDateString("en-US", { month: "short" });
+        clock.textContent = `${time} ${String(now.getDate()).padStart(2, "0")}-${month}-${String(now.getFullYear()).slice(2)}`;
+      }
+      setInterval(tickClock, 15_000);
+
       document.addEventListener("astro:page-load", () => {
         panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
         for (const panel of panels) {
-          const tab = panel.querySelector<HTMLElement>(":scope > [data-glitch]");
+          const tab = panel.querySelector<HTMLElement>(":scope > .panel-tab [data-glitch]");
           if (tab) panel.addEventListener("pointerenter", () => glitch(tab));
         }
 
-        const menu = document.querySelector<HTMLDialogElement>("[data-menu]");
-        document.querySelector("[data-menu-open]")?.addEventListener("click", () => menu?.showModal());
-        document.querySelector("[data-menu-close]")?.addEventListener("click", () => menu?.close());
-        menu?.addEventListener("click", (event) => {
-          if (event.target === menu) menu.close();
-        });
+        tickClock();
       });
     </script>
   </body>

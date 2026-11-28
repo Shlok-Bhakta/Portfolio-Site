@@ -1,0 +1,26 @@
+---
+title: "Bandit"
+date: 2026-11-16
+thumbnail: ./thumbnail.png
+tags: ["Rust", "Swift", "Embedded"]
+color: "#33d9a6"
+---
+Bandit turns a Meta Neural Band into a remote for everything you own. It is a small Bluetooth dongle that pairs with the band directly, with no Meta glasses and no Meta app, and sends your finger gestures to up to five devices.
+
+[Source](https://github.com/Shlok-Bhakta/bandit)
+
+# What it does
+To each device, Bandit is an ordinary Bluetooth keyboard and mouse. Nothing gets installed on them.
+
+- Pinch to play or pause, swipe through slides, scroll, and turn an invisible dial for volume.
+- Hold a pinch and move your wrist to use it as a mouse.
+- Write letters in the air to type.
+- Switch between an iPhone, a Mac, a PC and a TV with a gesture.
+- Profiles map gestures to actions, and each device remembers its own.
+
+# The pieces
+- **The dongle.** Rust firmware for an M5Stack Cardputer, which is an ESP32-S3 with a screen and a keyboard. It holds the encrypted link to the band and acts as the Bluetooth keyboard and mouse.
+- **The iPhone app.** Pairing, profile editing, logs, and signed firmware updates over Bluetooth with automatic rollback.
+- **The Mac helper.** A menu bar app that tells the dongle which app is in front, so the profile follows what you are doing.
+
+The band's protocol is reverse-engineered by the [air-gestures](https://github.com/896kb/air-gestures) project. Bandit is unofficial and a band firmware update could break it.

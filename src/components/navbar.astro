@@ -1,41 +1,30 @@
 ---
+// Navigation drawn as a tmux status bar: session name, then one "window" per
+// page. tmux marks the active window with a trailing asterisk. The numbers and
+// the asterisk are decoration, hidden from screen readers.
 interface Props {
   currentPath?: string;
 }
 
 const { currentPath = Astro.url.pathname } = Astro.props;
-const links = [
-  { href: "/blog/", label: "./blog" },
-  { href: "/projects/", label: "./projects" },
+const windows = [
+  { href: "/", name: "home" },
+  { href: "/blog/", name: "blog" },
+  { href: "/projects/", name: "projects" },
 ];
-const current = (href: string) => (currentPath.startsWith(href) ? "page" : undefined);
+const isCurrent = (href: string) => (href === "/" ? currentPath === "/" : currentPath.startsWith(href));
 ---
 
-<nav class="site-nav" aria-label="Primary">
-  <a href="/" class="site-logo" aria-label="Shlok Bhakta, home">SB~@</a>
-
-  <div class="nav-links">
-    {links.map(({ href, label }) => <a class="nav-link" href={href} aria-current={current(href)}>{label}</a>)}
-  </div>
-
-  <button class="nav-toggle" type="button" aria-label="Open menu" data-menu-open>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-      <path d="M4 6h16M4 12h16M4 18h16"></path>
-    </svg>
-  </button>
-
-  <dialog class="nav-menu" data-menu>
-    <div class="nav-menu-head">
-      <span>menu.nav</span>
-      <button type="button" class="nav-toggle" style="display: block" aria-label="Close menu" data-menu-close>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 18 18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-    <div class="nav-menu-links">
-      <a class="nav-link" href="/">~/home</a>
-      {links.map(({ href, label }) => <a class="nav-link" href={href} aria-current={current(href)}>{label}</a>)}
-    </div>
-  </dialog>
+<nav class="tmux" aria-label="Primary">
+  <span class="tmux-session" aria-hidden="true">[SB~@]</span>
+  {windows.map(({ href, name }, index) => (
+    <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+      <span class="tmux-index" aria-hidden="true">{index}:</span>{name}{isCurrent(href) && <span aria-hidden="true">*</span>}
+    </a>
+  ))}
+  <a class="tmux-resume" href="/resume.pdf">resume<span class="tmux-ext">.pdf</span></a>
+  <span class="tmux-right" aria-hidden="true">
+    <span>"portfolio"</span>
+    <span data-clock></span>
+  </span>
 </nav>

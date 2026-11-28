@@ -2,9 +2,48 @@
   "Work Experience": [
     {
       "title": "Software Developer",
+      "organization": "American Airlines",
+      "date": "06/2026 - Present",
+      "description": "Building American's first AI agent. It will sit on the employee homepage and reach more than 100,000 employees. Written in TypeScript with LangGraph and Azure AI Foundry, running on Kubernetes with Postgres.",
+      "tags": [
+        {
+          "name": "LangGraph",
+          "color": "#89dceb",
+          "icon": "/icons/tech/simple-icons-langgraph.svg"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178C6",
+          "icon": "/icons/tech/logos-typescript-icon.svg"
+        },
+        {
+          "name": "Azure",
+          "color": "#0089D6",
+          "icon": "/icons/tech/logos-microsoft-azure.svg"
+        },
+        {
+          "name": "AI Foundry",
+          "color": "#cba6f7",
+          "icon": "/icons/tech/carbon-machine-learning-model.svg"
+        },
+        {
+          "name": "Kubernetes",
+          "color": "#326CE5",
+          "icon": "/icons/tech/logos-kubernetes.svg"
+        },
+        {
+          "name": "Postgres",
+          "color": "#336791",
+          "icon": "/icons/tech/devicon-postgresql.svg"
+        }
+      ],
+      "links": []
+    },
+    {
+      "title": "Software Developer",
       "organization": "USAA",
       "date": "05/2025 - 08/2025",
-      "url": "https://www.usaa.com/?akredirect=true",
+      "description": "Rebuilt monitoring for the enterprise ETL pipeline. Moved the checks into Terraform and cut them from 700 to 159, and added anomaly monitors across 30 microservices that took Slack pages from 44 a day to 3.",
       "tags": [
         {
           "name": "AWS",
@@ -25,15 +64,20 @@
           "name": "Postgres",
           "color": "#336791",
           "icon": "/icons/tech/devicon-postgresql.svg"
+        },
+        {
+          "name": "Python",
+          "color": "#3776AB",
+          "icon": "/icons/tech/logos-python.svg"
         }
       ],
-      "description": "Improved the observability stack for the ETL pipeline, utilizing Terraform, Datadog, and AWS to monitor issues and implement potential mitigation strategies."
+      "links": []
     },
     {
       "title": "Teaching Assistant",
       "organization": "Texas A&M University",
-      "date": "08/2024 - Present",
-      "url": "https://www.indeed.com/cmp/Texas-A&M-University/reviews?fjobtitle=Student+Technician",
+      "date": "08/2024 - 05/2026",
+      "description": "Ran weekly Java labs for 23 students in CS 111, Intro to Programming Concepts, and graded more than 180 submissions a week.",
       "tags": [
         {
           "name": "Java",
@@ -44,61 +88,154 @@
           "name": "Bash",
           "color": "#A6DA95",
           "icon": "/icons/tech/catppuccin-bash.svg"
-        },
-        {
-          "name": "Public Speaking",
-          "color": "#D7598B",
-          "icon": "/icons/tech/noto-v1-microphone.svg"
         }
       ],
-      "description": "I work with students to help them learn the fundamentals of programming and computer science using Java and VSCode."
+      "links": []
     }
   ],
-  "Personal Projects and Events": [
+  "Hackathons": [
     {
-      "title": "Personal Portfolio",
-      "organization": "Self Led",
-      "date": "04/2024",
-      "url": "https://github.com/Shlok-Bhakta/portfolio-site",
+      "title": "HPC Runner",
+      "organization": "TAMUhack 2026",
+      "date": "01/2026",
+      "award": "2nd place overall",
+      "description": "A web IDE for running jobs on SLURM supercomputers. You write and upload code, pick CPUs, memory and GPUs, and submit from the browser, or let an AI agent do it through an MCP server.",
       "tags": [
         {
-          "name": "Svelte",
-          "color": "#FF3E00",
-          "icon": "/icons/tech/logos-svelte-icon.svg"
+          "name": "React",
+          "color": "#61DAFB",
+          "icon": "/icons/tech/logos-react.svg"
         },
         {
-          "name": "Astro",
-          "color": "#E3398C",
-          "icon": "/icons/tech/vscode-icons-file-type-astro.svg"
+          "name": "Next.js",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-nextdotjs-ffffff.svg"
         },
         {
-          "name": "Pocketbase",
-          "color": "#99C1F1",
-          "icon": "/icons/tech/simple-icons-pocketbase-99c1f1.svg"
+          "name": "FastAPI",
+          "color": "#009688",
+          "icon": "/icons/tech/logos-fastapi-icon.svg"
+        },
+        {
+          "name": "MongoDB",
+          "color": "#439A45",
+          "icon": "/icons/tech/vscode-icons-file-type-mongo.svg"
+        },
+        {
+          "name": "MCP",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-modelcontextprotocol-ffffff.svg"
+        },
+        {
+          "name": "Google Gemini",
+          "color": "#4F84F4",
+          "icon": "/icons/tech/simple-icons-googlegemini-dc8add.svg"
+        }
+      ],
+      "links": [
+        {
+          "label": "writeup",
+          "href": "/project/hpc-runner/"
+        },
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/slurmglue"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/HPC-Runner"
+        }
+      ]
+    },
+    {
+      "title": "Triply",
+      "organization": "TidalHack 2026",
+      "date": "02/2026",
+      "award": "Best UI/UX",
+      "description": "A group trip planner for iPhone. Friends chat in the app while Gemini reads along and builds the itinerary, finds flights and hotels, and splits receipts.",
+      "tags": [
+        {
+          "name": "Expo",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-expo-ffffff.svg"
+        },
+        {
+          "name": "React",
+          "color": "#61DAFB",
+          "icon": "/icons/tech/logos-react.svg"
+        },
+        {
+          "name": "FastAPI",
+          "color": "#009688",
+          "icon": "/icons/tech/logos-fastapi-icon.svg"
+        },
+        {
+          "name": "Google Gemini",
+          "color": "#4F84F4",
+          "icon": "/icons/tech/simple-icons-googlegemini-dc8add.svg"
+        }
+      ],
+      "links": [
+        {
+          "label": "writeup",
+          "href": "/project/triply/"
+        },
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/triply-xe4dco"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/GoingPlaces"
+        }
+      ]
+    },
+    {
+      "title": "Alpha",
+      "organization": "Tidal Hackathon Spring 2025",
+      "date": "03/2025",
+      "award": "Best AI app built with Cloudflare",
+      "description": "A tutor that answers with visuals: Manim videos, Desmos graphs and Mermaid diagrams generated on request. I tuned the tool-calling prompts until failed calls dropped from about 25% to 6%.",
+      "tags": [
+        {
+          "name": "React",
+          "color": "#61DAFB",
+          "icon": "/icons/tech/logos-react.svg"
+        },
+        {
+          "name": "TypeScript",
+          "color": "#3178C6",
+          "icon": "/icons/tech/logos-typescript-icon.svg"
+        },
+        {
+          "name": "Python",
+          "color": "#3776AB",
+          "icon": "/icons/tech/logos-python.svg"
+        },
+        {
+          "name": "Flask",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-flask-ffffff.svg"
         },
         {
           "name": "Cloudflare",
           "color": "#FAAE40",
           "icon": "/icons/tech/devicon-cloudflare.svg"
-        },
-        {
-          "name": "Docker",
-          "color": "#2396ED",
-          "icon": "/icons/tech/logos-docker-icon.svg"
-        },
-        {
-          "name": "Github Actions",
-          "color": "#2088FF",
-          "icon": "/icons/tech/devicon-githubactions.svg"
         }
       ],
-      "description": "I created this website to showcase my skills and projects that I have worked on. I used Astro, Svelte, and Tailwind. Pocketbase is the lightweight backend for blog posts. Deployed to my own servers through Github actions"
+      "links": [
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/alpha-ek9j1u"
+        }
+      ]
     },
     {
       "title": "Cabin Connect",
-      "organization": "TAMUHACK 25 - Winner",
+      "organization": "TAMUhack 2025",
       "date": "01/2025",
-      "url": "https://devpost.com/software/cabin-connect",
+      "award": "Best AI app built with Cloudflare",
+      "description": "In-flight entertainment that lets passengers watch movies together and chat. A 1 Hz sync loop keeps every seat within two seconds of each other.",
       "tags": [
         {
           "name": "Svelte",
@@ -111,7 +248,7 @@
           "icon": "/icons/tech/vscode-icons-file-type-astro.svg"
         },
         {
-          "name": "MongoDB Atlas",
+          "name": "MongoDB",
           "color": "#439A45",
           "icon": "/icons/tech/vscode-icons-file-type-mongo.svg"
         },
@@ -121,25 +258,137 @@
           "icon": "/icons/tech/devicon-cloudflare.svg"
         },
         {
-          "name": "Docker",
-          "color": "#2396ED",
-          "icon": "/icons/tech/logos-docker-icon.svg"
-        },
-        {
           "name": "Google Gemini",
           "color": "#4F84F4",
           "icon": "/icons/tech/simple-icons-googlegemini-dc8add.svg"
         }
       ],
-      "description": "Created an in-flight entertainment system letting passengers connect to each other to watch movies and chat with each other",
-      "achievement": "Received a Tech Box for winning the best use of Cloudflare award",
-      "award": "Best use of Cloudflare"
+      "links": [
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/cabin-connect"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/AllenA28/TamuHack2025"
+        }
+      ]
+    }
+  ],
+  "Projects": [
+    {
+      "title": "Bandit",
+      "organization": "Self Led",
+      "date": "11/2026",
+      "description": "Turns a Meta Neural Band into a remote for up to five devices. Rust firmware on an ESP32-S3 reads the band's gestures and shows up to each device as a Bluetooth keyboard and mouse. Comes with an iPhone app and a Mac menu bar helper.",
+      "tags": [
+        {
+          "name": "Rust",
+          "color": "#f7a072",
+          "icon": "/icons/tech/simple-icons-rust.svg"
+        },
+        {
+          "name": "ESP32",
+          "color": "#e7352c",
+          "icon": "/icons/tech/simple-icons-espressif-e7352c.svg"
+        },
+        {
+          "name": "Swift",
+          "color": "#F05138",
+          "icon": "/icons/tech/logos-swift.svg"
+        }
+      ],
+      "links": [
+        {
+          "label": "writeup",
+          "href": "/project/bandit/"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/bandit"
+        }
+      ]
     },
     {
-      "title": "Panda POS",
-      "organization": "Team Project",
-      "date": "10/2024",
-      "url": "https://pandapos.shlokbhakta.dev/",
+      "title": "Blender Web",
+      "organization": "Self Led",
+      "date": "10/2026",
+      "description": "Blender 5.2 compiled to WebAssembly with a WebGPU backend. The real C++ editors, Python API, Eevee and Cycles CPU rendering run in a browser tab.",
+      "tags": [
+        {
+          "name": "C++",
+          "color": "#659AD2",
+          "icon": "/icons/tech/devicon-cplusplus.svg"
+        },
+        {
+          "name": "WebAssembly",
+          "color": "#654FF0",
+          "icon": "/icons/tech/logos-webassembly.svg"
+        },
+        {
+          "name": "WebGPU",
+          "color": "#89b4fa",
+          "icon": "/icons/tech/simple-icons-webgpu.svg"
+        },
+        {
+          "name": "Python",
+          "color": "#3776AB",
+          "icon": "/icons/tech/logos-python.svg"
+        }
+      ],
+      "links": [
+        {
+          "label": "writeup",
+          "href": "/project/blender-web/"
+        },
+        {
+          "label": "live",
+          "href": "https://shlok-bhakta.github.io/blender-web/"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/blender-web"
+        }
+      ]
+    },
+    {
+      "title": "Gala Engine",
+      "organization": "Self Led",
+      "date": "09/2026",
+      "description": "Builds iPhone and iPad apps from Linux. One command syncs the code to a Mac, runs the tests and build there, signs the app and delivers it to the phone over Tailscale.",
+      "tags": [
+        {
+          "name": "Python",
+          "color": "#3776AB",
+          "icon": "/icons/tech/logos-python.svg"
+        },
+        {
+          "name": "Swift",
+          "color": "#F05138",
+          "icon": "/icons/tech/logos-swift.svg"
+        },
+        {
+          "name": "Tailscale",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-tailscale-ffffff.svg"
+        }
+      ],
+      "links": [
+        {
+          "label": "writeup",
+          "href": "/project/gala-engine/"
+        },
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/Gala-Engine"
+        }
+      ]
+    },
+    {
+      "title": "ResuMate",
+      "organization": "Self Led",
+      "date": "02/2025",
+      "description": "A resume builder that runs entirely in the browser. You write in Markdown, paste a job posting, and it scores keyword matches and tunes the resume with a model of your choice.",
       "tags": [
         {
           "name": "Svelte",
@@ -147,84 +396,43 @@
           "icon": "/icons/tech/logos-svelte-icon.svg"
         },
         {
-          "name": "Astro",
-          "color": "#E3398C",
-          "icon": "/icons/tech/vscode-icons-file-type-astro.svg"
-        },
-        {
-          "name": "Postgres",
-          "color": "#336791",
-          "icon": "/icons/tech/devicon-postgresql.svg"
-        },
-        {
-          "name": "Cloudflare",
-          "color": "#FAAE40",
-          "icon": "/icons/tech/devicon-cloudflare.svg"
-        },
-        {
-          "name": "Docker",
-          "color": "#2396ED",
-          "icon": "/icons/tech/logos-docker-icon.svg"
-        },
-        {
-          "name": "Github Actions",
-          "color": "#2088FF",
-          "icon": "/icons/tech/devicon-githubactions.svg"
+          "name": "TypeScript",
+          "color": "#3178C6",
+          "icon": "/icons/tech/logos-typescript-icon.svg"
         }
       ],
-      "description": "Created a modern point-of-sale system for stores to manage their sales and inventory. Built with Astro.js and Svelte, it helps store owners keep track of everything happening in their shops in real-time. We even made some fancy documentation"
-    },
-    {
-      "title": "SignSense",
-      "organization": "Tidal Hack - Fall 2024",
-      "date": "10/2024",
-      "url": "https://devpost.com/software/sign-sensor",
-      "tags": [
+      "links": [
         {
-          "name": "Svelte",
-          "color": "#FF3E00",
-          "icon": "/icons/tech/logos-svelte-icon.svg"
+          "label": "writeup",
+          "href": "/project/resumate/"
         },
         {
-          "name": "Vite",
-          "color": "#A047CC",
-          "icon": "/icons/tech/vscode-icons-file-type-vite.svg"
+          "label": "live",
+          "href": "https://shlok-bhakta.github.io/ResuMate/"
         },
         {
-          "name": "Cloudflare",
-          "color": "#FAAE40",
-          "icon": "/icons/tech/devicon-cloudflare.svg"
-        },
-        {
-          "name": "Docker",
-          "color": "#2396ED",
-          "icon": "/icons/tech/logos-docker-icon.svg"
-        },
-        {
-          "name": "FastAPI",
-          "color": "#009688",
-          "icon": "/icons/tech/logos-fastapi-icon.svg"
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/ResuMate"
         }
-      ],
-      "description": "Built a cool web app that helps people learn sign language. You can practice signing letters, and your computer camera will tell you if you're doing it right. Made this with some friends for a hackathon using Svelte and Python."
+      ]
     },
     {
       "title": "Homelab",
       "organization": "Self Led",
-      "date": "01/2018",
-      "url": "https://github.com/Shlok-Bhakta/obsidian-notes/tree/main/MyTechDocs/Docker%20%F0%9F%9A%A2/Services%20%F0%9F%94%A7",
+      "date": "01/2018 - Present",
+      "description": "Two servers running 11 Docker services behind Cloudflare Tunnels and Tailscale. It started on an old MacBook.",
       "tags": [
-        {
-          "name": "Ubuntu",
-          "color": "#DD4814",
-          "icon": "/icons/tech/logos-ubuntu.svg"
-        },
         {
           "name": "Proxmox",
           "color": "#E66100",
           "icon": "/icons/tech/simple-icons-proxmox-e66100.svg"
         },
         {
+          "name": "Ubuntu",
+          "color": "#DD4814",
+          "icon": "/icons/tech/logos-ubuntu.svg"
+        },
+        {
           "name": "Docker",
           "color": "#2396ED",
           "icon": "/icons/tech/logos-docker-icon.svg"
@@ -235,17 +443,17 @@
           "icon": "/icons/tech/devicon-cloudflare.svg"
         },
         {
-          "name": "Portainer",
-          "color": "#3BBCED",
-          "icon": "/icons/tech/devicon-portainer-e66100.svg"
-        },
-        {
-          "name": "Docker Compose",
-          "color": "#8BD5CA",
-          "icon": "/icons/tech/catppuccin-docker-compose-e66100.svg"
+          "name": "Tailscale",
+          "color": "#ffffff",
+          "icon": "/icons/tech/simple-icons-tailscale-ffffff.svg"
         }
       ],
-      "description": "Started with an old MacBook and grew into a full server setup. Now I run lots of cool services like Pi-hole for ad-blocking, Jellyfin for my media, and a dashboard to keep track of everything. Recently upgraded to a Dell PowerEdge server I got for a steal on eBay!"
+      "links": [
+        {
+          "label": "docs",
+          "href": "https://github.com/Shlok-Bhakta/obsidian-notes/tree/main/MyTechDocs/Docker%20%F0%9F%9A%A2/Services%20%F0%9F%94%A7"
+        }
+      ]
     }
   ]
 }

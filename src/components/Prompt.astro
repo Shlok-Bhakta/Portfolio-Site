@@ -1,0 +1,23 @@
+---
+// A shell prompt line: `shlok@portfolio:~$ command`. When it heads a section,
+// pass `label` with the plain-English name: screen readers get the label and
+// skip the command.
+interface Props {
+  path?: string;
+  as?: "h1" | "h2" | "p";
+  label?: string;
+  /** Show a blinking cursor after the command. */
+  cursor?: boolean;
+  class?: string;
+}
+
+const { path = "~", as: Tag = "p", label, cursor = false, class: className } = Astro.props;
+---
+
+<Tag class:list={["prompt", className]}>
+  {label && <span class="sr-only">{label}</span>}
+  <span aria-hidden="true">
+    <span class="prompt-host">shlok@portfolio</span><span class="prompt-sign">:</span><span class="prompt-path">{path}</span><span class="prompt-sign">$</span>
+  </span>
+  <span class:list={{ cursor }} aria-hidden={label ? "true" : undefined}><slot /></span>
+</Tag>

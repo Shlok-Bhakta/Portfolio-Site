@@ -23,6 +23,11 @@ const style = [
 ---
 
 <Tag class:list={["panel", className]} style={style || undefined} data-panel>
-  {title && <div class="panel-tab" data-glitch>{title}</div>}
+  {title && (
+    <div class="panel-tab">
+      <span class="sr-only">{title}</span>
+      <span aria-hidden="true" data-glitch>{title}</span>
+    </div>
+  )}
   <div class="panel-body"><slot /></div>
 </Tag>

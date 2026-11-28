@@ -26,15 +26,15 @@ Scripts run Astro under Bun (`bunx --bun astro`), so no Node install is needed.
 - `src/lib/wordlinks.ts` + `src/data/wordlinks.json` - rehype plugin that links tech names in prose to their homepage
 - `src/data/tags.json` - colour and icon for each post tag. `src/data/experience.json` and `skills.json` feed the homepage
 - `public/icons/` - tag and tech icons, stored locally (do not hotlink icon APIs). `public/media/` - video
-- `src/layouts/Base.astro` - page shell: meta, navbar, per-visit accent colour, and the one script that drives the panel glow, title glitch and mobile menu
+- `src/layouts/Base.astro` - page shell: meta and link-preview tags, skip link, navbar, and the one script that drives the panel glow, title glitch and status-bar clock
 - `src/components/Panel.astro` - the bordered box with a title tab that everything sits in. Server-rendered; works without JavaScript
 - `src/components/Article.astro` - body of a note or project page; passes the MDX components (`mdx/Gallery.astro`, `mdx/Video.astro`) to the content
-- `src/components/navbar.astro`, `Tag.astro`, `postCard.astro`
-- `src/lib/accent.ts` - Catppuccin accent palette. An inline script in `Base.astro` picks one per visit in the browser and keeps it in an `accent` cookie
+- `src/components/navbar.astro` (tmux status bar), `Prompt.astro`, `Tag.astro`, `postCard.astro` (listing tile)
+- `src/lib/headings.ts` - rehype plugin that moves headings in a post down one level, so the post title is the only h1
 - `src/styles/global.css` (theme tokens, navbar, panel, tag, card, hero), `blog.css` (rendered article)
 
 **Routing**:
-- `/` - Homepage: neofetch-style welcome card, experience, skills
+- `/` - Homepage: neofetch-style welcome, experience log, skills tree
 - `/blog/` - Notes listing
 - `/projects/` - Projects listing
 - `/post/<slug>/` - A note
@@ -48,10 +48,21 @@ Everything must stay prerenderable. Do not add an adapter, middleware, API route
 A terminal look in Catppuccin Mocha. This is the design Shlok wants; a minimal "binary fluid" redesign was tried in late 2026 and rejected.
 
 - One typeface: CaskaydiaCove Nerd Font (`public/fonts/CaskCov.woff2`) for everything
-- Dark `crust` page with the tiled `TileBG.webp` pattern; content sits in `Panel`s (1px `overlay1` border, title tab on the top edge)
-- One accent per visit (`--accent`) colours the logo, headings and hover states. Skill panels and post cards carry their own colour
-- Terminal vocabulary in the chrome: `./blog`, `cd ../blog`, shell prompts, neofetch layout
+- Dark `crust` page with the tiled `TileBG.webp` pattern. Each page is ONE terminal window (`Panel`, with the path in its title tab). Never put a panel or boxed card inside another
+- Inside the window the page reads as a shell session: a `Prompt` line is the section heading (give it a plain-English `label`), and its output follows. Experience is a `.log` rail, skills a `.tree`, listings a `.tile-grid`
+- Navigation is a tmux status bar (`navbar.astro`): session name, numbered windows, `*` on the current one
+- The accent is always purple (Catppuccin mauve, `--accent`). It colours the status bar, art, titles and hover states. It used to be random per visit; Shlok removed that. Skill chips and listing tiles carry their own colour
+- Font sizes come from the `--fs-*` scale in `global.css`. Nothing goes below 13px
 - Keep utility names from the Catppuccin palette (`bg-mantle`, `text-subtext0`, ...), defined in `@theme` in `global.css`
+
+## Accessibility and recruiters
+
+Both are requirements, and `tests/e2e` enforces them:
+
+- `accessibility.spec.ts` runs axe on every page at desktop and phone size, measures WCAG AA contrast directly (axe cannot see through the tiled background), and checks heading order, the skip link, focus rings and reduced motion
+- `text.spec.ts` checks minimum font size and that nothing overflows from 320px to 1920px and at 200% font size
+- Terminal decoration (prompts, `0:` window numbers, glitching titles) is `aria-hidden`; the real name goes in an `sr-only` span beside it. Do not put `aria-label` on plain `p`/`div`/`span`
+- The first screen of the homepage must show name, role, resume and contact links without scrolling (`homepage.spec.ts`). The resume is linked from the status bar on every page
 
 ## Deployment
 

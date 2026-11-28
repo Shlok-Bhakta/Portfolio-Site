@@ -1,26 +1,28 @@
 ---
 import Base from "../layouts/Base.astro";
 import Panel from "../components/Panel.astro";
+import Prompt from "../components/Prompt.astro";
 import PostCard from "../components/postCard.astro";
 import { getNotes } from "../lib/content";
 
-const notes = await getNotes();
+const entries = await getNotes();
 ---
 
 <Base title="Blog | Shlok Bhakta" description="Shlok Bhakta's blog. Notes on software and the homelab." currentPath="/blog/">
-  <main class="page">
-    <Panel title="Blog" as="section" tabOffset="2rem" padding="2rem">
-      <h1 class="sr-only">Blog</h1>
-      <ol class="card-grid">
-        {notes.map((note) => (
+  <main class="page" id="main">
+    <Panel title="shlok@portfolio: ~/blog" class="session">
+      <Prompt as="h1" path="~/blog" label="Blog">ls -t</Prompt>
+      <p class="output-note">total {entries.length}</p>
+      <ol class="tile-grid">
+        {entries.map((entry) => (
           <li>
             <PostCard
-              title={note.data.title}
-              tags={note.data.tags}
-              date={note.data.date}
-              image={note.data.thumbnail}
-              color={note.data.color}
-              link={`/post/${note.id}/`}
+              title={entry.data.title}
+              tags={entry.data.tags}
+              date={entry.data.date}
+              image={entry.data.thumbnail}
+              color={entry.data.color}
+              link={`/post/${entry.id}/`}
             />
           </li>
         ))}
