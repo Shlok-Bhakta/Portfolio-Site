@@ -22,7 +22,7 @@ test("homepage prints the fetch card, experience log and skills tree", async ({ 
   expect(hackathons).toEqual(["HPC Runner", "Triply", "Alpha", "Cabin Connect"]);
   const projects = await page.locator(".log").nth(2).locator(".log-title").allTextContents();
   expect(projects).toEqual(["Bandit", "Blender Web", "Gala Engine", "ResuMate", "Homelab"]);
-  await expect(page.getByRole("link", { name: "HPC Runner writeup" })).toHaveAttribute("href", "/project/hpc-runner/");
+  await expect(page.getByRole("link", { name: "HPC Runner devpost" })).toHaveAttribute("href", "https://devpost.com/software/slurmglue");
   await expect(page.getByRole("link", { name: "Cabin Connect devpost" })).toHaveAttribute("href", "https://devpost.com/software/cabin-connect");
 });
 

@@ -10,8 +10,6 @@ const PAGES = [
   "/post/setting-up-my-ci-cd-pipeline/",
   "/post/yapping-away/",
   "/project/my-website/",
-  "/project/hpc-runner/",
-  "/project/blender-web/",
   "/project/my-blender-journey/",
   "/definitely-not-a-real-page",
 ];

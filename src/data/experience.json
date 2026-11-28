@@ -134,10 +134,6 @@
       ],
       "links": [
         {
-          "label": "writeup",
-          "href": "/project/hpc-runner/"
-        },
-        {
           "label": "devpost",
           "href": "https://devpost.com/software/slurmglue"
         },
@@ -176,10 +172,6 @@
         }
       ],
       "links": [
-        {
-          "label": "writeup",
-          "href": "/project/triply/"
-        },
         {
           "label": "devpost",
           "href": "https://devpost.com/software/triply-xe4dco"
@@ -300,10 +292,6 @@
       ],
       "links": [
         {
-          "label": "writeup",
-          "href": "/project/bandit/"
-        },
-        {
           "label": "repo",
           "href": "https://github.com/Shlok-Bhakta/bandit"
         }
@@ -338,10 +326,6 @@
       ],
       "links": [
         {
-          "label": "writeup",
-          "href": "/project/blender-web/"
-        },
-        {
           "label": "live",
           "href": "https://shlok-bhakta.github.io/blender-web/"
         },
@@ -375,10 +359,6 @@
       ],
       "links": [
         {
-          "label": "writeup",
-          "href": "/project/gala-engine/"
-        },
-        {
           "label": "repo",
           "href": "https://github.com/Shlok-Bhakta/Gala-Engine"
         }
@@ -402,10 +382,6 @@
         }
       ],
       "links": [
-        {
-          "label": "writeup",
-          "href": "/project/resumate/"
-        },
         {
           "label": "live",
           "href": "https://shlok-bhakta.github.io/ResuMate/"
