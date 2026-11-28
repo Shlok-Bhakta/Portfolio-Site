@@ -1,10 +1,28 @@
 {
   "Frontend": [
     {
+      "icon": "/icons/tech/logos-typescript-icon.svg",
+      "color": "#3178C6",
+      "url": "https://www.typescriptlang.org/",
+      "name": "TypeScript"
+    },
+    {
+      "icon": "/icons/tech/logos-javascript.svg",
+      "color": "#F7DF1E",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "name": "JavaScript"
+    },
+    {
       "icon": "/icons/tech/catppuccin-javascript-react.svg",
       "color": "#91D7E3",
       "url": "https://reactjs.org/",
       "name": "React"
+    },
+    {
+      "icon": "/icons/tech/svelte.svg",
+      "color": "#FAB387",
+      "url": "https://svelte.dev/",
+      "name": "Svelte"
     },
     {
       "icon": "/icons/tech/vscode-icons-file-type-astro.svg",
@@ -19,42 +37,116 @@
       "name": "Tailwind"
     },
     {
-      "icon": "/icons/tech/logos-javascript.svg",
-      "color": "#F7DF1E",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-      "name": "Javascript"
-    },
-    {
-      "icon": "/icons/tech/vscode-icons-file-type-css2.svg",
-      "color": "#1572B6",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
-      "name": "CSS"
-    },
-    {
       "icon": "/icons/tech/vscode-icons-file-type-html.svg",
       "color": "#F1662A",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
       "name": "HTML"
     },
     {
-      "icon": "/icons/tech/svelte.svg",
-      "color": "#FAB387",
-      "url": "https://svelte.dev/",
-      "name": "Svelte"
+      "icon": "/icons/tech/vscode-icons-file-type-css2.svg",
+      "color": "#1572B6",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "name": "CSS"
+    }
+  ],
+  "Backend": [
+    {
+      "icon": "/icons/tech/logos-python.svg",
+      "color": "#FFE365",
+      "url": "https://www.python.org/",
+      "name": "Python"
+    },
+    {
+      "icon": "/icons/tech/catppuccin-java.svg",
+      "color": "#E16C01",
+      "url": "https://www.java.com/",
+      "name": "Java"
+    },
+    {
+      "icon": "/icons/tech/devicon-cplusplus.svg",
+      "color": "#00599C",
+      "url": "https://isocpp.org/",
+      "name": "C++"
+    },
+    {
+      "icon": "/icons/tech/simple-icons-rust.svg",
+      "color": "#f7a072",
+      "url": "https://www.rust-lang.org/",
+      "name": "Rust"
+    },
+    {
+      "icon": "/icons/tech/logos-nodejs-icon.svg",
+      "color": "#539E43",
+      "url": "https://nodejs.org/",
+      "name": "Node.js"
+    },
+    {
+      "icon": "/icons/tech/simple-icons-langgraph.svg",
+      "color": "#89dceb",
+      "url": "https://www.langchain.com/langgraph",
+      "name": "LangGraph"
+    },
+    {
+      "icon": "/icons/tech/logos-postgresql.svg",
+      "color": "#336791",
+      "url": "https://www.postgresql.org/",
+      "name": "Postgres"
+    },
+    {
+      "icon": "/icons/tech/vscode-icons-file-type-mongo.svg",
+      "color": "#52AB4D",
+      "url": "https://www.mongodb.com/",
+      "name": "MongoDB"
+    },
+    {
+      "icon": "/icons/tech/devicon-mysql.svg",
+      "color": "#00618A",
+      "url": "https://www.mysql.com/",
+      "name": "MySQL"
     }
   ],
   "DevOps and Cloud": [
     {
-      "icon": "/icons/tech/devicon-linux.svg",
-      "color": "#F0C6C6",
-      "url": "https://www.linux.org/",
-      "name": "Linux"
+      "icon": "/icons/tech/logos-kubernetes.svg",
+      "color": "#326CE5",
+      "url": "https://kubernetes.io/",
+      "name": "Kubernetes"
     },
     {
       "icon": "/icons/tech/logos-docker-icon.svg",
       "color": "#2396ED",
       "url": "https://www.docker.com/",
       "name": "Docker"
+    },
+    {
+      "icon": "/icons/tech/logos-microsoft-azure.svg",
+      "color": "#0089D6",
+      "url": "https://azure.microsoft.com/",
+      "name": "Azure"
+    },
+    {
+      "icon": "/icons/tech/mdi-aws-f79400.svg",
+      "color": "#F79400",
+      "url": "https://aws.amazon.com/",
+      "name": "AWS"
+    },
+    {
+      "icon": "/icons/tech/vscode-icons-file-type-terraform.svg",
+      "color": "#623CE4",
+      "url": "https://www.terraform.io/",
+      "name": "Terraform"
+    },
+    {
+      "icon": "/icons/tech/logos-cloudflare-icon.svg",
+      "color": "#FBAD41",
+      "url": "https://www.cloudflare.com/",
+      "name": "Cloudflare"
+    },
+    {
+      "icon": "/icons/tech/devicon-linux.svg",
+      "color": "#F0C6C6",
+      "url": "https://www.linux.org/",
+      "name": "Linux"
     },
     {
       "icon": "/icons/tech/devicon-nixos-dc8add.svg",
@@ -67,56 +159,6 @@
       "color": "#79B8FF",
       "url": "https://github.com/features/actions",
       "name": "GH Actions"
-    }
-  ],
-  "Backend": [
-    {
-      "icon": "/icons/tech/catppuccin-java.svg",
-      "color": "#E16C01",
-      "url": "https://www.java.com/",
-      "name": "Java"
-    },
-    {
-      "icon": "/icons/tech/logos-postgresql.svg",
-      "color": "#336791",
-      "url": "https://www.postgresql.org/",
-      "name": "Postgres"
-    },
-    {
-      "icon": "/icons/tech/logos-cloudflare-icon.svg",
-      "color": "#FBAD41",
-      "url": "https://www.cloudflare.com/",
-      "name": "Cloudflare"
-    },
-    {
-      "icon": "/icons/tech/vscode-icons-file-type-mongo.svg",
-      "color": "#52AB4D",
-      "url": "https://www.mongodb.com/",
-      "name": "MongoDB"
-    },
-    {
-      "icon": "/icons/tech/logos-nodejs-icon.svg",
-      "color": "#539E43",
-      "url": "https://nodejs.org/",
-      "name": "Node.js"
-    },
-    {
-      "icon": "/icons/tech/devicon-mysql.svg",
-      "color": "#00618A",
-      "url": "https://www.mysql.com/",
-      "name": "MySQL"
-    },
-    {
-      "icon": "/icons/tech/logos-python.svg",
-      "color": "#FFE365",
-      "url": "https://www.python.org/",
-      "name": "Python"
-    },
-    {
-      "icon": "/icons/tech/devicon-cplusplus.svg",
-      "color": "#00599C",
-      "url": "https://isocpp.org/",
-      "name": "C++"
     }
   ]
 }

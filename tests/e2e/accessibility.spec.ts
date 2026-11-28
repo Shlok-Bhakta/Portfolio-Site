@@ -10,6 +10,8 @@ const PAGES = [
   "/post/setting-up-my-ci-cd-pipeline/",
   "/post/yapping-away/",
   "/project/my-website/",
+  "/project/hpc-runner/",
+  "/project/blender-web/",
   "/project/my-blender-journey/",
   "/definitely-not-a-real-page",
 ];
@@ -146,7 +148,7 @@ test("the status bar announces plain names and the current page", async ({ page 
 
 test("with reduced motion nothing animates and the hero is not typed out", async ({ page }) => {
   await settle(page, "/");
-  await expect(page.getByText("Full-stack developer.")).toBeVisible();
+  await expect(page.getByText("Software developer at American Airlines.")).toBeVisible();
   const animated = await page.evaluate(() => document.getAnimations().filter((animation) => animation.playState === "running").length);
   expect(animated).toBe(0);
 });

@@ -65,7 +65,8 @@ describe("experience.json", () => {
         expect(typeof entry.description).toBe("string");
         for (const link of (entry as { links: Array<{ label: string; href: string }> }).links) {
           expect(link.label.length).toBeGreaterThan(0);
-          expectValidUrl(link.href);
+          // internal links are site paths, external ones full URLs
+          if (!link.href.startsWith("/")) expectValidUrl(link.href);
         }
         expect(Array.isArray(entry.tags)).toBe(true);
       }

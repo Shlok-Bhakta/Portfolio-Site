@@ -30,5 +30,41 @@
   "Tools": {
     "color": "#ecf1d2",
     "icon": "/icons/tags/tools.svg"
+  },
+  "React": {
+    "color": "#61DAFB",
+    "icon": "/icons/tech/logos-react.svg"
+  },
+  "Python": {
+    "color": "#3776AB",
+    "icon": "/icons/tech/logos-python.svg"
+  },
+  "WebAssembly": {
+    "color": "#654FF0",
+    "icon": "/icons/tech/logos-webassembly.svg"
+  },
+  "C++": {
+    "color": "#659AD2",
+    "icon": "/icons/tech/devicon-cplusplus.svg"
+  },
+  "Rust": {
+    "color": "#f7a072",
+    "icon": "/icons/tech/simple-icons-rust.svg"
+  },
+  "Swift": {
+    "color": "#F05138",
+    "icon": "/icons/tech/logos-swift.svg"
+  },
+  "Embedded": {
+    "color": "#e7352c",
+    "icon": "/icons/tech/simple-icons-espressif-e7352c.svg"
+  },
+  "Svelte": {
+    "color": "#FF3E00",
+    "icon": "/icons/tech/logos-svelte-icon.svg"
+  },
+  "Hackathon": {
+    "color": "#f9e2af",
+    "icon": "/icons/tags/hackathon.svg"
   }
 }

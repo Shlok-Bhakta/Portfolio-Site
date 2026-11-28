@@ -7,11 +7,10 @@ import experienceData from "../data/experience.json";
 import skillsData from "../data/skills.json";
 
 const info = [
-  ["Languages", "JavaScript, Python, Java, C++"],
-  ["Location", "College Station, TX"],
-  ["Education", "Texas A&M University (2026)"],
-  ["Degree", "B.A. Computer Science"],
+  ["Languages", "Python, TypeScript, JavaScript, Java, C++"],
+  ["Location", "Fort Worth, TX"],
   ["Minor", "Cybersecurity"],
+  ["Hackathons", "5 awards, 2nd overall at TAMUhack 2026"],
 ];
 
 const actions = [
@@ -33,26 +32,13 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-// "05/2025 - 08/2025" or "04/2024" -> a number that sorts by start month
-function startMonth(date: string) {
-  const [month, year] = date.split(" - ")[0].split("/").map(Number);
-  return year * 12 + month;
-}
+// Entries show in the order they are written in experience.json: strongest and newest first.
+const sections = Object.entries(experienceData).map(([category, entries]) => ({ category, entries }));
 
-// Jobs keep the order they are written in; everything else lists newest first.
-const sections = Object.entries(experienceData).map(([category, entries]) => ({
-  category,
-  entries: category === "Work Experience" ? entries : [...entries].sort((a, b) => startMonth(b.date) - startMonth(a.date)),
-}));
-
-// "TAMUHACK 25 - Winner" -> { name: "TAMUHACK 25", won: true }
-function organization(raw: string) {
-  const won = /winner/i.test(raw);
-  return { name: raw.replace(/\s*-\s*winner/i, ""), won };
-}
+const external = (href: string) => href.startsWith("http");
 ---
 
-<Base title="Shlok Bhakta | Full-stack developer" currentPath="/">
+<Base title="Shlok Bhakta | Software developer" currentPath="/">
   <main class="page" id="main">
     <Panel title="shlok@portfolio: ~" class="session">
       <Prompt class="hero-prompt"><span data-type="fastfetch">fastfetch</span></Prompt>
@@ -60,7 +46,7 @@ function organization(raw: string) {
         <pre class="fetch-art" aria-hidden="true">{art}</pre>
         <div class="fetch-info">
           <h1>Shlok Bhakta</h1>
-          <p class="fetch-role">Full-stack developer. Computer Science at Texas A&M, class of 2026.</p>
+          <p class="fetch-role">Software developer at American Airlines. B.S. Computer Science, Texas A&M, 2026.</p>
           <ul class="fetch-actions" aria-label="Resume and contact">
             {actions.map(({ label, href, primary }) => (
               <li>
@@ -89,18 +75,15 @@ function organization(raw: string) {
         <>
           <Prompt as="h2" label={category}>cat {slug(category)}.log</Prompt>
           <ol class="log">
-            {entries.map((entry) => {
-              const org = organization(entry.organization);
-              return (
+            {entries.map((entry) => (
                 <li class="log-entry">
                   <div class="log-head">
                     <h3 class="log-title">{entry.title}</h3>
-                    <span class="log-org"><span aria-hidden="true">@ </span><span class="sr-only">at </span>{org.name}</span>
-                    {org.won && <span class="log-award"><span aria-hidden="true">★ </span>winner</span>}
+                    <span class="log-org"><span aria-hidden="true">@ </span><span class="sr-only">at </span>{entry.organization}</span>
+                    {"award" in entry && <span class="log-award"><span aria-hidden="true">★ </span><span class="sr-only">Award: </span>{entry.award}</span>}
                     <span class="log-date">{entry.date}</span>
                   </div>
                   <p class="log-body">{entry.description}</p>
-                  {"achievement" in entry && <p class="log-body log-award">{entry.achievement}</p>}
                   <ul class="log-tags" aria-label="Built with">
                     {entry.tags.map((tag) => <li><Tag name={tag.name} color={tag.color} icon={tag.icon} /></li>)}
                   </ul>
@@ -108,7 +91,7 @@ function organization(raw: string) {
                     <ul class="log-links" aria-label={`${entry.title} links`}>
                       {entry.links.map((link) => (
                         <li>
-                          <a class="button" href={link.href} target="_blank" rel="noopener" aria-label={`${entry.title} ${link.label}`}>
+                          <a class="button" href={link.href} target={external(link.href) ? "_blank" : undefined} rel={external(link.href) ? "noopener" : undefined} aria-label={`${entry.title} ${link.label}`}>
                             {link.label}
                           </a>
                         </li>
@@ -116,8 +99,7 @@ function organization(raw: string) {
                     </ul>
                   )}
                 </li>
-              );
-            })}
+            ))}
           </ol>
         </>
       ))}

@@ -1,0 +1,26 @@
+---
+title: "Gala Engine"
+date: 2026-09-28
+thumbnail: ./thumbnail.png
+tags: ["Tools", "Python", "Swift"]
+color: "#ffb18a"
+---
+Gala Engine builds iPhone and iPad apps from Linux. I work on a Linux laptop, and Apple only lets a Mac compile and sign iOS apps, so Gala hands those steps to a Mac I own.
+
+[Source](https://github.com/Shlok-Bhakta/Gala-Engine)
+
+# What it does
+One command, `gala deliver`, does the whole trip:
+
+1. Syncs the working tree to the Mac with rsync, sending only what changed.
+2. Runs the project's tests and build there, reusing the Mac's build caches.
+3. Signs the app.
+4. Makes the build available on my private Tailscale network, where the phone installs it.
+
+Logs, test reports and the unsigned IPA come back to Linux. If you already have an IPA, `gala push` signs and delivers it without building anything.
+
+# How it is built
+- A Python CLI on the Linux side.
+- A small `ios-build.sh` recipe per project, which is how it supports SwiftUI, UIKit, React Native, Expo and C++ ports.
+- A native SwiftUI app on the phone that lists current builds and shows install progress.
+- The Mac keeps only the current signed build of each project, so there is no build history to manage.

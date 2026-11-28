@@ -7,16 +7,22 @@ test("homepage prints the fetch card, experience log and skills tree", async ({ 
   await expect(page.getByRole("heading", { level: 1, name: "Shlok Bhakta" })).toBeVisible();
 
   // each section is a shell command whose accessible name is plain English
-  for (const name of ["Work Experience", "Personal Projects and Events", "Skills and technologies"]) {
+  for (const name of ["Work Experience", "Hackathons", "Projects", "Skills and technologies"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
 
-  await expect(page.locator(".log-entry", { hasText: "Cabin Connect" })).toContainText("winner");
+  await expect(page.locator(".log-entry", { hasText: "American Airlines" })).toContainText("06/2026 - Present");
+  await expect(page.locator(".log-entry", { hasText: "HPC Runner" })).toContainText("2nd place overall");
   await expect(page.locator(".chip", { hasText: "Svelte" })).toBeVisible();
 
-  // projects list newest first, and each link says where it goes
-  const titles = await page.locator(".log").nth(1).locator(".log-title").allTextContents();
-  expect(titles).toEqual(["Cabin Connect", "Panda POS", "SignSense", "Personal Portfolio", "Homelab"]);
+  // the strongest entries lead, and each link says where it goes
+  const jobs = await page.locator(".log").nth(0).locator(".log-org").allTextContents();
+  expect(jobs.map((job) => job.replace(/^@ at /, ""))).toEqual(["American Airlines", "USAA", "Texas A&M University"]);
+  const hackathons = await page.locator(".log").nth(1).locator(".log-title").allTextContents();
+  expect(hackathons).toEqual(["HPC Runner", "Triply", "Alpha", "Cabin Connect"]);
+  const projects = await page.locator(".log").nth(2).locator(".log-title").allTextContents();
+  expect(projects).toEqual(["Bandit", "Blender Web", "Gala Engine", "ResuMate", "Homelab"]);
+  await expect(page.getByRole("link", { name: "HPC Runner writeup" })).toHaveAttribute("href", "/project/hpc-runner/");
   await expect(page.getByRole("link", { name: "Cabin Connect devpost" })).toHaveAttribute("href", "https://devpost.com/software/cabin-connect");
 });
 
@@ -26,7 +32,7 @@ test("name, role, resume and contact are on the first screen", async ({ page }) 
     await page.setViewportSize(viewport);
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Shlok Bhakta" })).toBeInViewport({ ratio: 1 });
-    await expect(page.getByText("Full-stack developer.")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText("Software developer at American Airlines.")).toBeInViewport({ ratio: 1 });
     const actions = page.getByRole("list", { name: "Resume and contact" });
     await expect(actions.getByRole("link", { name: "resume.pdf" })).toBeInViewport({ ratio: 1 });
     await expect(actions.getByRole("link", { name: "resume.pdf" })).toHaveAttribute("href", "/resume.pdf");
@@ -45,9 +51,9 @@ test("the resume is one click away on every page", async ({ page }) => {
 
 test("link previews have a title, description and image", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Shlok Bhakta | Full-stack developer");
+  await expect(page).toHaveTitle("Shlok Bhakta | Software developer");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Shlok Bhakta/);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /full-stack developer/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /software developer at American Airlines/);
   const image = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(image).toBe("https://shlokbhakta.dev/og.png");
   expect((await request.get("/og.png")).status()).toBe(200);
@@ -115,7 +121,7 @@ test("the page renders without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByText("Full-stack developer.")).toBeVisible();
+  await expect(page.getByText("Software developer at American Airlines.")).toBeVisible();
   await expect(page.locator(".log-entry").first()).toBeVisible();
   await context.close();
 });
