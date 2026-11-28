@@ -5,7 +5,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import Navbar from "../components/navbar.astro";
 import Footer from "../components/footer.astro";
-import { ACCENTS, ACCENT_COOKIE, pickAccent } from "../lib/accent";
+import { ACCENTS, ACCENT_COOKIE } from "../lib/accent";
 import "../styles/global.css";
 
 interface Props {
@@ -17,17 +17,33 @@ interface Props {
 }
 
 const { title, description, currentPath, footer = true, noindex = false } = Astro.props;
-const accent = pickAccent(Astro.cookies.get(ACCENT_COOKIE)?.value);
 ---
 
 <!doctype html>
-<html lang="en" data-accent={accent} style={`--accent: ${ACCENTS[accent]}`}>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Shlok Bhakta" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0a10" />
+    <script is:inline define:vars={{ ACCENTS, ACCENT_COOKIE }}>
+      // Pick this visit's accent before first paint: reuse the cookie if there
+      // is one, otherwise roll a new colour. Page transitions swap <html>'s
+      // attributes for the incoming page's, so put the accent back after each.
+      (function () {
+        const names = Object.keys(ACCENTS);
+        function applyAccent() {
+          const saved = document.cookie.match(new RegExp("(?:^|; )" + ACCENT_COOKIE + "=([^;]+)"));
+          const name = saved && saved[1] in ACCENTS ? saved[1] : names[Math.floor(Math.random() * names.length)];
+          document.documentElement.dataset.accent = name;
+          document.documentElement.style.setProperty("--accent", ACCENTS[name]);
+          document.cookie = ACCENT_COOKIE + "=" + name + "; path=/; SameSite=Lax";
+        }
+        applyAccent();
+        document.addEventListener("astro:after-swap", applyAccent);
+      })();
+    </script>
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
@@ -41,7 +57,7 @@ const accent = pickAccent(Astro.cookies.get(ACCENT_COOKIE)?.value);
     {footer && <Footer />}
 
     <script>
-      import { ACCENTS, ACCENT_COOKIE, isAccentName, nextAccent, type AccentName } from "../lib/accent";
+      import { ACCENTS, ACCENT_COOKIE, nextAccent, type AccentName } from "../lib/accent";
 
       const root = document.documentElement;
 
@@ -57,9 +73,6 @@ const accent = pickAccent(Astro.cookies.get(ACCENT_COOKIE)?.value);
       }
 
       document.addEventListener("astro:page-load", () => {
-        const current = root.dataset.accent;
-        if (isAccentName(current)) saveAccent(current);
-
         document.querySelectorAll("[data-accent-swatch]").forEach((swatch) => {
           swatch.addEventListener("click", () => setAccent(nextAccent(root.dataset.accent ?? "")));
         });

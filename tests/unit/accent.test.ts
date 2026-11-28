@@ -1,18 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { ACCENTS, isAccentName, nextAccent, pickAccent, type AccentName } from "../../src/lib/accent";
+import { ACCENTS, isAccentName, nextAccent, type AccentName } from "../../src/lib/accent";
 
 describe("accent", () => {
-  test("keeps a valid saved accent", () => {
-    expect(pickAccent("peach", () => 0)).toBe("peach");
-  });
-
-  test("falls back to a random accent for missing or unknown values", () => {
-    expect(pickAccent(undefined, () => 0)).toBe("mauve");
-    expect(pickAccent("chartreuse", () => 0.999)).toBe("maroon");
-  });
-
-  test("never returns an out-of-range accent", () => {
-    expect(isAccentName(pickAccent(undefined, () => 1))).toBe(true);
+  test("recognises only known accent names", () => {
+    expect(isAccentName("peach")).toBe(true);
+    expect(isAccentName("chartreuse")).toBe(false);
+    expect(isAccentName(undefined)).toBe(false);
   });
 
   test("cycles through every accent and wraps around", () => {

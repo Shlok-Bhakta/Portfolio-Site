@@ -5,18 +5,18 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  unit:
-    name: typecheck + unit + PocketBase tests
+  build:
+    name: typecheck + tests + build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -25,87 +25,43 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version-file: package.json
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Typecheck (astro check)
-        run: bun run check
+      - name: Unit tests
+        run: bun run test
 
-      - name: Unit + PocketBase interaction tests
-        run: bun test tests/unit tests/pocketbase
-
-  e2e:
-    name: browser UI tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
+      - name: Typecheck + build static site
+        run: bun run build
 
       - name: Install Playwright chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: Build
-        run: bun run build
-
-      - name: Bundle server
-        run: bun run bundle
-
-      - name: Setup Node runtime
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Smoke test production server
-        run: |
-          HOST=127.0.0.1 PORT=4321 NODE_ENV=production node serve.mjs > /tmp/portfolio-server.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:4321/
-
-      - name: Playwright UI tests
+      - name: Browser tests against the built site
         run: bunx playwright test
         env:
           CI: "true"
 
-  docker:
-    name: build + publish container
-    needs: [unit, e2e]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Get next version
-        uses: reecetech/version-increment@2024.4.3
-        id: version
-        with:
-          scheme: calver
-          increment: patch
-
-      - name: Login to GitHub Container Registry
+      - name: Upload site for GitHub Pages
         if: github.ref == 'refs/heads/main'
-        uses: docker/login-action@v3
+        uses: actions/upload-pages-artifact@v3
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.PAT_TOKEN }}
+          path: dist
 
-      - name: Build and push
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./Dockerfile
-          push: ${{ github.ref == 'refs/heads/main' }}
-          tags: |
-            ghcr.io/shlok-bhakta/portfolio-site:latest
-            ghcr.io/shlok-bhakta/portfolio-site:${{ steps.version.outputs.version }}
+  deploy:
+    name: deploy to GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

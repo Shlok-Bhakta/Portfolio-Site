@@ -1,5 +1,7 @@
 // Catppuccin accents the site picks from. One is chosen at random per visit
-// and remembered in a session cookie so it stays put while navigating.
+// and remembered in a session cookie so it stays put while navigating. The
+// choosing happens in the browser (inline script in Base.astro) because the
+// site is static.
 export const ACCENTS = {
   mauve: "#cba6f7",
   red: "#f38ba8",
@@ -17,12 +19,6 @@ const names = Object.keys(ACCENTS) as AccentName[];
 
 export function isAccentName(value: unknown): value is AccentName {
   return typeof value === "string" && value in ACCENTS;
-}
-
-/** Keep a saved accent if it is valid, otherwise pick one at random. */
-export function pickAccent(saved?: string, random: () => number = Math.random): AccentName {
-  if (isAccentName(saved)) return saved;
-  return names[Math.floor(random() * names.length) % names.length];
 }
 
 export function nextAccent(current: string): AccentName {

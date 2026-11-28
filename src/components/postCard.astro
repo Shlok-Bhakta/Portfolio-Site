@@ -1,34 +1,37 @@
 ---
-interface Tag {
-  tagName?: string;
-  name?: string;
-}
+import { Image } from "astro:assets";
+import { formatDate } from "../lib/content";
 
 interface Props {
   title: string;
-  tags?: Tag[];
-  date: string;
-  image: string;
+  tags?: string[];
+  date: Date;
+  image: ImageMetadata;
   link: string;
   index?: number;
 }
 
 const { title, tags = [], date, image, link, index } = Astro.props;
-const formattedDate = new Date(date)
-  .toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
-  .toLowerCase();
-const tagNames = tags.map((tag) => tag.tagName ?? tag.name).filter(Boolean).join(" · ").toLowerCase();
+const tagNames = tags.join(" · ").toLowerCase();
 ---
 
 <a href={link} class="entry" data-astro-prefetch>
   <div class="entry-image-wrap">
-    <img src={image} alt="" class="entry-image" transition:name={title} loading="lazy" decoding="async" />
+    <Image
+      src={image}
+      alt=""
+      class="entry-image"
+      widths={[240, 480, 720]}
+      sizes="(max-width: 680px) 104px, 240px"
+      transition:name={title}
+      loading="lazy"
+    />
   </div>
   <div class="entry-copy">
     <h2>{title}</h2>
     <p class="entry-meta">
       {index !== undefined && <span class="entry-index">{String(index + 1).padStart(3, "0")}</span>}
-      <time datetime={date}>{formattedDate}</time>
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
       {tagNames && <span class="entry-tags">{tagNames}</span>}
     </p>
   </div>

@@ -13,15 +13,15 @@ function parseMonth(value: string) {
   return match ? { month: MONTHS[Number(match[1]) - 1], year: match[2], sort: Number(match[2]) * 100 + Number(match[1]) } : null;
 }
 
-// "05/2025 - 08/2025" -> "may — aug 2025", "08/2024 - Present" -> "aug 2024 — now"
+// "05/2025 - 08/2025" -> "may to aug 2025", "08/2024 - Present" -> "aug 2024 to now"
 function formatRange(range: string) {
   const [startRaw, endRaw = ""] = range.split(" - ");
   const start = parseMonth(startRaw), end = parseMonth(endRaw);
   if (!start) return range.toLowerCase();
-  if (!end) return `${start.month} ${start.year} — now`;
+  if (!end) return `${start.month} ${start.year} to now`;
   return start.year === end.year
-    ? `${start.month} — ${end.month} ${end.year}`
-    : `${start.month} ${start.year} — ${end.month} ${end.year}`;
+    ? `${start.month} to ${end.month} ${end.year}`
+    : `${start.month} ${start.year} to ${end.month} ${end.year}`;
 }
 
 const links = [

@@ -1,0 +1,190 @@
+{
+  "angular": {
+    "color": "#E80D36",
+    "href": "https://angular.dev/"
+  },
+  "angularjs": {
+    "color": "#E80D36",
+    "href": "https://angular.dev/"
+  },
+  "astro": {
+    "color": "#D93339|#EF41FA",
+    "href": "https://astro.build/"
+  },
+  "astro js": {
+    "color": "#D93339|#EF41FA",
+    "href": "https://astro.build/"
+  },
+  "astrojs": {
+    "color": "#D93339|#EF41FA",
+    "href": "https://astro.build/"
+  },
+  "blender": {
+    "color": "#F4792B",
+    "href": "https://www.blender.org/"
+  },
+  "cloudflare": {
+    "color": "#F6821F",
+    "href": "https://www.cloudflare.com/"
+  },
+  "css": {
+    "color": "#6F2FA0",
+    "href": "https://developer.mozilla.org/en-US/docs/Web/CSS"
+  },
+  "cuda": {
+    "color": "#76B900",
+    "href": "https://developer.nvidia.com/cuda-toolkit"
+  },
+  "docker": {
+    "color": "#1D63ED",
+    "href": "https://www.docker.com/"
+  },
+  "express.js": {
+    "color": "#E6EDF3",
+    "href": "https://expressjs.com/"
+  },
+  "expressjs": {
+    "color": "#E6EDF3",
+    "href": "https://expressjs.com/"
+  },
+  "github": {
+    "color": "#F4C0FE",
+    "href": "https://github.com/"
+  },
+  "golang": {
+    "color": "#79D4FD",
+    "href": "https://go.dev/"
+  },
+  "gtk": {
+    "color": "#7FE71A",
+    "href": "https://www.gtk.org/"
+  },
+  "html": {
+    "color": "#F06728",
+    "href": "https://developer.mozilla.org/en-US/docs/Web/HTML"
+  },
+  "javascript": {
+    "color": "#F7E01D",
+    "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+  },
+  "linux": {
+    "color": "#FDCF33",
+    "href": "https://kernel.org/"
+  },
+  "nginx": {
+    "color": "#009639",
+    "href": "https://nginx.org/"
+  },
+  "nixos": {
+    "color": "#5074BE|#7EB5E0",
+    "href": "https://nixos.org/"
+  },
+  "node.js": {
+    "color": "#64B749",
+    "href": "https://nodejs.org"
+  },
+  "nodejs": {
+    "color": "#64B749",
+    "href": "https://nodejs.org"
+  },
+  "nvidia": {
+    "color": "#74B71B",
+    "href": "https://www.nvidia.com/en-us/"
+  },
+  "pocketbase": {
+    "color": "#B8DBE4",
+    "href": "https://pocketbase.io/"
+  },
+  "prisma": {
+    "color": "#FFFFFF",
+    "href": "https://www.prisma.io/"
+  },
+  "proxmox": {
+    "color": "#E57000",
+    "href": "https://www.proxmox.com"
+  },
+  "python": {
+    "color": "#336D9D|#FFDB4F",
+    "href": "https://www.python.org/"
+  },
+  "qt": {
+    "color": "#41CD52",
+    "href": "https://contribute.qt-project.org/"
+  },
+  "rails": {
+    "color": "#D30001",
+    "href": "https://rubyonrails.org/"
+  },
+  "react": {
+    "color": "#58C4DC",
+    "href": "https://react.dev/"
+  },
+  "reactjs": {
+    "color": "#58C4DC",
+    "href": "https://react.dev/"
+  },
+  "ruby": {
+    "color": "#B6110B",
+    "href": "https://www.ruby-lang.org/en/"
+  },
+  "shadcn": {
+    "color": "#FAFAFA",
+    "href": "https://ui.shadcn.com/"
+  },
+  "solid": {
+    "color": "#86BDE6",
+    "href": "https://www.solidjs.com/"
+  },
+  "solidjs": {
+    "color": "#86BDE6",
+    "href": "https://www.solidjs.com/"
+  },
+  "space": {
+    "color": "#7649FE|#5643FD",
+    "href": "https://github.com/Shlok-Bhakta/Portfolio-Site"
+  },
+  "sqlite": {
+    "color": "#0482C4",
+    "href": "https://www.sqlite.org/"
+  },
+  "svelte": {
+    "color": "#FF3E00",
+    "href": "https://svelte.dev/"
+  },
+  "tailwind": {
+    "color": "#38BDF8",
+    "href": "https://tailwindcss.com/"
+  },
+  "tailwind css": {
+    "color": "#38BDF8",
+    "href": "https://tailwindcss.com/"
+  },
+  "ubuntu": {
+    "color": "#E95420",
+    "href": "https://ubuntu.com/"
+  },
+  "unity game engine": {
+    "color": "#FFFFFF",
+    "href": "https://unity.com/"
+  },
+  "vue": {
+    "color": "#42B883",
+    "href": "https://vuejs.org/"
+  },
+  "vuejs": {
+    "color": "#42B883",
+    "href": "https://vuejs.org/"
+  },
+  "whisper.cpp": {
+    "color": "#B2E31C",
+    "href": "https://github.com/ggerganov/whisper.cpp"
+  },
+  "windows": {
+    "color": "#6495ED",
+    "href": "https://www.microsoft.com/en-us/windows/"
+  },
+  "yapper": {
+    "color": "#FF7D67",
+    "href": "https://github.com/Shlok-Bhakta/yapper"
+  }
+}

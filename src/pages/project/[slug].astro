@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/postCard.astro";
+import { getNotes, getProjects } from "../../lib/content";
+import "../../styles/blog.css";
+
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, thumbnail, postTag } = project.data;
+const { Content } = await render(project);
+const relatedNotes = postTag ? (await getNotes()).filter((note) => note.data.tags.includes(postTag)) : [];
+---
+
+<Base title={`${title} | Shlok Bhakta`} description={`${title}, a project by Shlok Bhakta.`} currentPath="/projects/">
+  <main class="article-main page-frame">
+    <header class="article-header">
+      <a class="article-back" href="/projects/"><span aria-hidden="true">←</span> cd ~/projects</a>
+      <p class="article-meta">project</p>
+      <h1>{title}</h1>
+    </header>
+    <figure class="article-hero">
+      <Image
+        src={thumbnail}
+        alt=""
+        widths={[720, 1080, 2160]}
+        sizes="(max-width: 1144px) 100vw, 1080px"
+        transition:name={title}
+        loading="eager"
+      />
+    </figure>
+    <article class="article-body">
+      <Content />
+    </article>
+
+    {relatedNotes.length > 0 && (
+      <section class="related-posts" aria-labelledby="related-title">
+        <h2 class="display-title" id="related-title">Related<sup>{String(relatedNotes.length).padStart(2, "0")}</sup></h2>
+        <ol>
+          {relatedNotes.map((note) => (
+            <li>
+              <PostCard
+                title={note.data.title}
+                tags={note.data.tags}
+                date={note.data.date}
+                image={note.data.thumbnail}
+                link={`/post/${note.id}/`}
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </main>
+  <script>
+    import "../../lib/addcopy";
+  </script>
+</Base>

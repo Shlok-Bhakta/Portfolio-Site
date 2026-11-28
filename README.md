@@ -1,51 +1,67 @@
-# Shlok Bhakta's Website!!
+# Shlok Bhakta's website
 
-[Website Link](https://shlokbhakta.dev/)
+[shlokbhakta.dev](https://shlokbhakta.dev/)
 
-## 📃 What this site is
+My portfolio, notes and projects. It is a static Astro site. GitHub Actions builds it on every push to `main` and publishes it to GitHub Pages. There is no server and no database.
 
-Its a place for me to goof off and express my creativity and any passion projects I work on. It has a blog and possibly may have a way to sign up with emails if I'm feeling like it. Everything for this site has been a massive learning experience from the CI/CD, to the deployment on my own servers, and even just the website itself. I am super excited to get the party started and ground zero is this website
+## Run it
 
-## 🤤 I want it!
+You need [Bun](https://bun.sh).
 
-You can host it with docker! All the files are statically generated so ell the content including blog posts, projects, images, my resume, and everything else is all neatly bunded inside a docker container for you to pull, run, and enjoy locally if you feel like it I guess. This is mostly just for me incase I misplace the deploy compose file in the future lol
-
-single command
 ```bash
-docker run -d -p 8080:4321 ghcr.io/shlok-bhakta/portfolio-site:latest
+bun install
+bun run dev        # http://localhost:4321
+bun run build      # typecheck, then write the site to dist/
+bun run preview    # serve dist/
 ```
 
-[docker-compose](https://docs.docker.com/compose/)
-```yaml
-version: "3.8"
-services:
-  site:
-    image: ghcr.io/shlok-bhakta/portfolio-site:latest
-    restart: unless-stopped
-    ports:
-      - 8080:4321 # change to whatever
+## Write a note
+
+Make a folder in `src/content/notes/`. The folder name becomes the URL, so `src/content/notes/my-new-thing/` is published at `/post/my-new-thing/`.
+
+Put two files in it:
+
+- `index.md`, the note itself
+- `thumbnail.png` (or `.jpg`, `.webp`), the image on the card and at the top of the note
+
+`index.md` starts with this block:
+
+```md
+---
+title: "My new thing"
+date: 2026-11-28
+thumbnail: ./thumbnail.png
+tags: ["HomeLab", "Docker"]
+---
+
+The note, in Markdown.
 ```
 
-Full service frontend and back
-```yaml
-version: "3.8"
-services:
-  site:
-    image: ghcr.io/shlok-bhakta/portfolio-site:latest
-    restart: unless-stopped
-    ports:
-      - 23454:4321
-  pb:
-    image: ghcr.io/muchobien/pocketbase:latest
-    hostname: pocketbase
-    restart: unless-stopped
-    ports:
-      - 5432:8090
-    volumes:
-      - /home/shlok/pocketBaseWebsiteTest/data:/pb_data
-      - /home/shlok/pocketBaseWebsiteTest/pub:/pb_public
-networks: {}
+Add `draft: true` to keep a note out of the published site while you work on it. It still shows up in `bun run dev`.
+
+Projects work the same way in `src/content/projects/` and are published at `/project/<folder>/`. A project can also set `postTag: "Website"`. Every note tagged `Website` then appears under that project as related.
+
+### Images and video in a note
+
+For an image, drop the file in the note's folder and link it with a relative path. Astro resizes it during the build.
+
+```md
+![the new drive](./drive.jpg)
 ```
 
-Hope yall enjoy exploring what I do!
+Video and anything you reference from raw HTML go in `public/media/` and are linked as `/media/<file>`.
 
+### Tech links
+
+Names like Svelte or Docker turn into links to their homepage, and take their brand colour on hover. The list is `src/data/wordlinks.json`. Add a word there to link it everywhere.
+
+## Tests
+
+```bash
+bun run test                               # unit tests
+bun run build && bunx playwright test      # browser tests against dist/
+```
+
+## Deploy
+
+Push to `main`. `.github/workflows/cicd.yaml` runs the tests, builds the site and deploys it to GitHub Pages. `public/CNAME` holds the custom domain. Cloudflare DNS points `shlokbhakta.dev` at `shlok-bhakta.github.io`.

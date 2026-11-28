@@ -38,34 +38,22 @@ test("accent swatch changes the accent and it survives navigation", async ({ pag
   const after = await accent();
   expect(after).not.toBe(before);
 
-  await page.goto("/definitely-not-a-real-page");
+  await page.goto("/blog/");
+  expect(await accent()).toBe(after);
+
+  // client-side page transitions swap <html>'s attributes; the accent must come back
+  await page.getByRole("link", { name: "projects", exact: true }).click();
+  await expect(page).toHaveTitle(/Projects/);
   expect(await accent()).toBe(after);
 });
 
-test("navbar notes link navigates to the blog page", async ({ page, request }) => {
-  test.skip(!(await pocketBaseUp(request)), "PocketBase unreachable");
+test("navbar links navigate to the notes and projects pages", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "notes", exact: true }).click();
-  await expect(page).toHaveURL(/\/blog/);
+  await expect(page).toHaveURL(/\/blog\/$/);
   await expect(page).toHaveTitle(/Notes/);
-});
 
-test("navbar projects link navigates to the projects page", async ({ page, request }) => {
-  // Projects need PocketBase; skip the click-through when it is down.
-  test.skip(!(await pocketBaseUp(request)), "PocketBase unreachable");
-  await page.goto("/");
   await page.locator(".site-nav").getByRole("link", { name: "projects", exact: true }).click();
-  await expect(page).toHaveURL(/\/projects/);
+  await expect(page).toHaveURL(/\/projects\/$/);
   await expect(page).toHaveTitle(/Projects/);
 });
-
-async function pocketBaseUp(request: import("@playwright/test").APIRequestContext): Promise<boolean> {
-  try {
-    const res = await request.get("https://db.shlokbhakta.dev/api/health", {
-      timeout: 10_000,
-    });
-    return res.ok();
-  } catch {
-    return false;
-  }
-}

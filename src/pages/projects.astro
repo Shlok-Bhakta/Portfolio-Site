@@ -1,18 +1,10 @@
 ---
-import PocketBase from "pocketbase";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/postCard.astro";
+import { getProjects } from "../lib/content";
 import "../styles/collection.css";
 
-const pb = new PocketBase("https://db.shlokbhakta.dev");
-const projects = await pb.collection("Projects").getFullList({
-  sort: "-created",
-  expand: "Tags",
-});
-
-for (const project of projects) {
-  project.imageUrl = pb.files.getURL(project, project.Thumbnail);
-}
+const projects = await getProjects();
 ---
 
 <Base
@@ -29,11 +21,11 @@ for (const project of projects) {
       {projects.map((project, index) => (
         <li class="reveal" transition:name={project.id}>
           <PostCard
-            title={project.Title}
-            tags={project.expand?.Tags}
-            date={project.created}
-            image={project.imageUrl}
-            link={`/project/${project.id}-${project.Title}`}
+            title={project.data.title}
+            tags={project.data.tags}
+            date={project.data.date}
+            image={project.data.thumbnail}
+            link={`/project/${project.id}/`}
             index={index}
           />
         </li>
