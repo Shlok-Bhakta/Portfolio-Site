@@ -46,6 +46,7 @@
 
 .article-hero img {
   width: 100%;
+  height: auto;
   max-height: 620px;
   display: block;
   object-fit: cover;
@@ -133,6 +134,14 @@
   text-decoration-color: var(--accent) !important;
 }
 
+/* Tech names linked by src/lib/wordlinks.ts take their brand colour on hover. */
+.article-body a.word-link:hover {
+  color: transparent !important;
+  background: var(--word) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
 .article-body ul,
 .article-body ol,
 .markdown-body ul,
@@ -199,6 +208,7 @@
 
 .article-body pre code,
 .markdown-body pre code {
+  display: block;
   padding: 0;
   background: transparent;
   border: 0;

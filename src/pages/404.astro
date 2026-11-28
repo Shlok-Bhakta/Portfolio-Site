@@ -1,20 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
 import BinaryFluid from "../components/homepage/BinaryFluid.astro";
-
-const path = Astro.url.pathname;
 ---
 
 <Base title="404 | Shlok Bhakta" description="This page doesn't exist. Good luck finding it!" footer={false} noindex>
   <main class="lost" data-fluid-stage>
     <BinaryFluid />
     <div class="page-frame lost-inner">
-      <p class="lost-cmd mono"><b>~</b> $ cd {path}<br /><span>cd: no such file or directory</span></p>
+      <p class="lost-cmd mono"><b>~</b> $ cd <span class="lost-path" data-lost-path>/nowhere</span><br /><span>cd: no such file or directory</span></p>
       <h1>404<span class="dot">.</span></h1>
       <p class="lost-note">Nothing to see <span class="it">here</span>.</p>
       <a class="pill solid" href="/">← back home</a>
     </div>
   </main>
+  <script>
+    // The 404 page is one static file served for every missing URL, so the
+    // path in the fake prompt is filled in by the browser.
+    document.addEventListener("astro:page-load", () => {
+      const target = document.querySelector("[data-lost-path]");
+      if (target) target.textContent = decodeURIComponent(location.pathname);
+    });
+  </script>
 </Base>
 
 <style>
@@ -54,7 +60,7 @@ const path = Astro.url.pathname;
     font-weight: 400;
   }
 
-  .lost-cmd span {
+  .lost-cmd span:not(.lost-path) {
     color: var(--faint);
   }
 

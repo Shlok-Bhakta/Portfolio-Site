@@ -1,9 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * End-to-end tests run against the single-file production server bundle
- * (`dist/server/bundle.mjs`) executed with the Bun runtime — the exact files
- * the Docker image ships. Run `bun run build && bun run bundle` first.
+ * End-to-end tests run against the static build in `dist/`, served by
+ * `astro preview`. Run `bun run build` first.
  */
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -22,13 +21,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "bun ./dist/server/bundle.mjs",
+    command: "bun run preview --host 127.0.0.1 --port 4321",
     url: "http://127.0.0.1:4321/",
     reuseExistingServer: !process.env.CI,
-    env: {
-      PORT: "4321",
-      HOST: "127.0.0.1",
-    },
     stdout: "pipe",
     stderr: "pipe",
   },
