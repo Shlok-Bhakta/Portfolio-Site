@@ -14,7 +14,7 @@ const { title, date, thumbnail } = note.data;
 const { Content } = await render(note);
 ---
 
-<Base title={`${title} | Shlok Bhakta`} description={`A field note by Shlok Bhakta: ${title}`} currentPath="/blog/">
+<Base title={`${title} | Shlok Bhakta`} description={`${title}, a note by Shlok Bhakta.`} currentPath="/blog/">
   <main class="article-main page-frame">
     <header class="article-header">
       <a class="article-back" href="/blog/"><span aria-hidden="true">←</span> cd ~/notes</a>
