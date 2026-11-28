@@ -12,7 +12,12 @@ test("homepage prints the fetch card, experience log and skills tree", async ({ 
   }
 
   await expect(page.locator(".log-entry", { hasText: "Cabin Connect" })).toContainText("winner");
-  await expect(page.locator(".chip", { hasText: "Svelte" })).toHaveAttribute("href", /svelte/);
+  await expect(page.locator(".chip", { hasText: "Svelte" })).toBeVisible();
+
+  // projects list newest first, and each link says where it goes
+  const titles = await page.locator(".log").nth(1).locator(".log-title").allTextContents();
+  expect(titles).toEqual(["Cabin Connect", "Panda POS", "SignSense", "Personal Portfolio", "Homelab"]);
+  await expect(page.getByRole("link", { name: "Cabin Connect devpost" })).toHaveAttribute("href", "https://devpost.com/software/cabin-connect");
 });
 
 // What a recruiter needs in the first few seconds: who, what, and how to reach him.
@@ -46,6 +51,14 @@ test("link previews have a title, description and image", async ({ page, request
   const image = await page.locator('meta[property="og:image"]').getAttribute("content");
   expect(image).toBe("https://shlokbhakta.dev/og.png");
   expect((await request.get("/og.png")).status()).toBe(200);
+});
+
+test("nothing looks clickable unless it goes somewhere", async ({ page }) => {
+  await page.goto("/");
+  // skill chips are labels, not links to vendor docs
+  expect(await page.locator("a.chip").count()).toBe(0);
+  const hrefs = await page.locator("main a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  for (const href of hrefs) expect(href).toMatch(/^(\/|https:\/\/|mailto:)/);
 });
 
 test("the homepage is one window: no panel sits inside another", async ({ page }) => {

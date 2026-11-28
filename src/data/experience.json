@@ -4,7 +4,6 @@
       "title": "Software Developer",
       "organization": "USAA",
       "date": "05/2025 - 08/2025",
-      "url": "https://www.usaa.com/?akredirect=true",
       "tags": [
         {
           "name": "AWS",
@@ -27,13 +26,13 @@
           "icon": "/icons/tech/devicon-postgresql.svg"
         }
       ],
-      "description": "Improved the observability stack for the ETL pipeline, utilizing Terraform, Datadog, and AWS to monitor issues and implement potential mitigation strategies."
+      "description": "Improved the observability stack for the ETL pipeline, using Terraform, Datadog and AWS to monitor for issues.",
+      "links": []
     },
     {
       "title": "Teaching Assistant",
       "organization": "Texas A&M University",
       "date": "08/2024 - Present",
-      "url": "https://www.indeed.com/cmp/Texas-A&M-University/reviews?fjobtitle=Student+Technician",
       "tags": [
         {
           "name": "Java",
@@ -51,7 +50,8 @@
           "icon": "/icons/tech/noto-v1-microphone.svg"
         }
       ],
-      "description": "I work with students to help them learn the fundamentals of programming and computer science using Java and VSCode."
+      "description": "I work with students to help them learn the fundamentals of programming and computer science using Java and VSCode.",
+      "links": []
     }
   ],
   "Personal Projects and Events": [
@@ -59,7 +59,6 @@
       "title": "Personal Portfolio",
       "organization": "Self Led",
       "date": "04/2024",
-      "url": "https://github.com/Shlok-Bhakta/portfolio-site",
       "tags": [
         {
           "name": "Astro",
@@ -77,13 +76,18 @@
           "icon": "/icons/tech/devicon-githubactions.svg"
         }
       ],
-      "description": "I created this website to showcase my skills and projects that I have worked on. I used Astro and Tailwind. Blog posts are MDX files, and Github Actions deploys the site to GitHub Pages."
+      "description": "I created this website to showcase my skills and projects that I have worked on. I used Astro and Tailwind. Blog posts are MDX files, and Github Actions deploys the site to GitHub Pages.",
+      "links": [
+        {
+          "label": "repo",
+          "href": "https://github.com/Shlok-Bhakta/Portfolio-Site"
+        }
+      ]
     },
     {
       "title": "Cabin Connect",
       "organization": "TAMUHACK 25 - Winner",
       "date": "01/2025",
-      "url": "https://devpost.com/software/cabin-connect",
       "tags": [
         {
           "name": "Svelte",
@@ -118,13 +122,18 @@
       ],
       "description": "Created an in-flight entertainment system letting passengers connect to each other to watch movies and chat with each other",
       "achievement": "Received a Tech Box for winning the best use of Cloudflare award",
-      "award": "Best use of Cloudflare"
+      "award": "Best use of Cloudflare",
+      "links": [
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/cabin-connect"
+        }
+      ]
     },
     {
       "title": "Panda POS",
       "organization": "Team Project",
       "date": "10/2024",
-      "url": "https://pandapos.shlokbhakta.dev/",
       "tags": [
         {
           "name": "Svelte",
@@ -157,13 +166,13 @@
           "icon": "/icons/tech/devicon-githubactions.svg"
         }
       ],
-      "description": "Created a modern point-of-sale system for stores to manage their sales and inventory. Built with Astro.js and Svelte, it helps store owners keep track of everything happening in their shops in real-time. We even made some fancy documentation"
+      "description": "Created a point-of-sale system for stores to manage their sales and inventory. Built with Astro.js and Svelte, it helps store owners keep track of everything happening in their shops in real time. We also wrote documentation for it.",
+      "links": []
     },
     {
       "title": "SignSense",
       "organization": "Tidal Hack - Fall 2024",
       "date": "10/2024",
-      "url": "https://devpost.com/software/sign-sensor",
       "tags": [
         {
           "name": "Svelte",
@@ -191,13 +200,18 @@
           "icon": "/icons/tech/logos-fastapi-icon.svg"
         }
       ],
-      "description": "Built a cool web app that helps people learn sign language. You can practice signing letters, and your computer camera will tell you if you're doing it right. Made this with some friends for a hackathon using Svelte and Python."
+      "description": "Built a web app that helps people learn sign language. You practice signing letters, and your computer camera tells you if you're doing it right. Made with friends for a hackathon using Svelte and Python.",
+      "links": [
+        {
+          "label": "devpost",
+          "href": "https://devpost.com/software/sign-sensor"
+        }
+      ]
     },
     {
       "title": "Homelab",
       "organization": "Self Led",
       "date": "01/2018",
-      "url": "https://github.com/Shlok-Bhakta/obsidian-notes/tree/main/MyTechDocs/Docker%20%F0%9F%9A%A2/Services%20%F0%9F%94%A7",
       "tags": [
         {
           "name": "Ubuntu",
@@ -230,7 +244,13 @@
           "icon": "/icons/tech/catppuccin-docker-compose-e66100.svg"
         }
       ],
-      "description": "Started with an old MacBook and grew into a full server setup. Now I run lots of cool services like Pi-hole for ad-blocking, Jellyfin for my media, and a dashboard to keep track of everything. Recently upgraded to a Dell PowerEdge server I got for a steal on eBay!"
+      "description": "Started with an old MacBook and grew into a full server setup. I run services like Pi-hole for ad-blocking, Jellyfin for my media, and a dashboard to keep track of everything.",
+      "links": [
+        {
+          "label": "docs",
+          "href": "https://github.com/Shlok-Bhakta/obsidian-notes/tree/main/MyTechDocs/Docker%20%F0%9F%9A%A2/Services%20%F0%9F%94%A7"
+        }
+      ]
     }
   ]
 }

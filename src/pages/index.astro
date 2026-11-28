@@ -12,7 +12,6 @@ const info = [
   ["Education", "Texas A&M University (2026)"],
   ["Degree", "B.A. Computer Science"],
   ["Minor", "Cybersecurity"],
-  ["Locale", "English (US) - Fluent"],
 ];
 
 const actions = [
@@ -33,6 +32,18 @@ const art = `██╗  ██╗ █████╗  ██╗       ██╗�
 ╚═╝  ╚═╝ ╚════╝    ╚═╝   ╚═╝  ╚═════╝    ╚═╝`;
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// "05/2025 - 08/2025" or "04/2024" -> a number that sorts by start month
+function startMonth(date: string) {
+  const [month, year] = date.split(" - ")[0].split("/").map(Number);
+  return year * 12 + month;
+}
+
+// Jobs keep the order they are written in; everything else lists newest first.
+const sections = Object.entries(experienceData).map(([category, entries]) => ({
+  category,
+  entries: category === "Work Experience" ? entries : [...entries].sort((a, b) => startMonth(b.date) - startMonth(a.date)),
+}));
 
 // "TAMUHACK 25 - Winner" -> { name: "TAMUHACK 25", won: true }
 function organization(raw: string) {
@@ -74,7 +85,7 @@ function organization(raw: string) {
         </div>
       </div>
 
-      {Object.entries(experienceData).map(([category, entries]) => (
+      {sections.map(({ category, entries }) => (
         <>
           <Prompt as="h2" label={category}>cat {slug(category)}.log</Prompt>
           <ol class="log">
@@ -83,9 +94,7 @@ function organization(raw: string) {
               return (
                 <li class="log-entry">
                   <div class="log-head">
-                    <h3 class="log-title">
-                      <a class="stretched" href={entry.url} target="_blank" rel="noopener">{entry.title}</a>
-                    </h3>
+                    <h3 class="log-title">{entry.title}</h3>
                     <span class="log-org"><span aria-hidden="true">@ </span><span class="sr-only">at </span>{org.name}</span>
                     {org.won && <span class="log-award"><span aria-hidden="true">★ </span>winner</span>}
                     <span class="log-date">{entry.date}</span>
@@ -95,6 +104,17 @@ function organization(raw: string) {
                   <ul class="log-tags" aria-label="Built with">
                     {entry.tags.map((tag) => <li><Tag name={tag.name} color={tag.color} icon={tag.icon} /></li>)}
                   </ul>
+                  {entry.links.length > 0 && (
+                    <ul class="log-links" aria-label={`${entry.title} links`}>
+                      {entry.links.map((link) => (
+                        <li>
+                          <a class="button" href={link.href} target="_blank" rel="noopener" aria-label={`${entry.title} ${link.label}`}>
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               );
             })}
@@ -112,10 +132,10 @@ function organization(raw: string) {
               <ul class="chips">
                 {skills.map((skill) => (
                   <li>
-                    <a class="chip" href={skill.url} target="_blank" rel="noopener noreferrer" style={`--chip: ${skill.color}`}>
+                    <span class="chip" style={`--chip: ${skill.color}`}>
                       <img src={skill.icon} alt="" width="22" height="22" loading="lazy" />
                       {skill.name}
-                    </a>
+                    </span>
                   </li>
                 ))}
               </ul>

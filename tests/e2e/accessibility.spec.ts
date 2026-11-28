@@ -11,7 +11,6 @@ const PAGES = [
   "/post/yapping-away/",
   "/project/my-website/",
   "/project/my-blender-journey/",
-  "/project/pirate-software-game-jam-14/",
   "/definitely-not-a-real-page",
 ];
 

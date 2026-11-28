@@ -63,7 +63,10 @@ describe("experience.json", () => {
         expect(typeof entry.organization).toBe("string");
         expect(typeof entry.date).toBe("string");
         expect(typeof entry.description).toBe("string");
-        expectValidUrl(entry.url);
+        for (const link of (entry as { links: Array<{ label: string; href: string }> }).links) {
+          expect(link.label.length).toBeGreaterThan(0);
+          expectValidUrl(link.href);
+        }
         expect(Array.isArray(entry.tags)).toBe(true);
       }
     }

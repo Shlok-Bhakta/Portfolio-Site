@@ -56,7 +56,7 @@
   --fs-sm: 0.9rem;
   --fs-base: 1rem;
   --fs-lg: 1.2rem;
-  --fs-xl: clamp(1.1rem, 2.6vw, 1.35rem);
+  --fs-prompt: clamp(1rem, 2.4vw, 1.2rem);
   --fs-title: clamp(2rem, 6vw, 3.25rem);
   color-scheme: dark;
 }
@@ -396,7 +396,8 @@ body {
   column-gap: 0.6ch;
   margin-bottom: 1.5rem;
   color: var(--color-text);
-  font-size: 1rem;
+  /* every prompt line on the site is the same size, heading or not */
+  font-size: var(--fs-prompt);
   font-weight: 400;
 }
 
@@ -410,11 +411,6 @@ body {
 
 .prompt-sign {
   color: var(--color-overlay2);
-}
-
-h1.prompt,
-h2.prompt {
-  font-size: var(--fs-xl);
 }
 
 @media (max-width: 639px) {
@@ -490,7 +486,6 @@ h2.prompt {
 .log-entry:hover::before,
 .log-entry:focus-within::before {
   background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .log-head {
@@ -505,10 +500,6 @@ h2.prompt {
   font-size: var(--fs-lg);
   font-weight: 700;
   transition: color 150ms;
-}
-
-.log-entry:hover .log-title {
-  color: var(--accent);
 }
 
 .log-org {
@@ -539,6 +530,19 @@ h2.prompt {
   margin: 0.85rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+.log-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-links .button {
+  padding: 0.2rem 0.6rem;
 }
 
 @media (max-width: 639px) {
@@ -612,14 +616,7 @@ h2.prompt {
   color: var(--color-text);
   font-size: var(--fs-sm);
   background: color-mix(in srgb, var(--color-surface0) 55%, transparent);
-  border-bottom: 2px solid color-mix(in srgb, var(--chip, var(--accent)) 55%, transparent);
-  transition: background-color 150ms, border-color 150ms, transform 150ms;
-}
-
-.chip:hover {
-  background: var(--color-surface0);
-  border-bottom-color: var(--chip, var(--accent));
-  transform: translateY(-2px);
+  border-bottom: 2px solid color-mix(in srgb, var(--chip, var(--accent)) 70%, transparent);
 }
 
 .chip img {
@@ -706,7 +703,7 @@ h2.prompt {
   margin: 0;
   color: var(--accent);
   /* decorative, so sized to the screen and capped in px: it must not grow with the reader's font size */
-  font-size: clamp(7px, 2.2vw, 19px);
+  font-size: clamp(6px, 1.75vw, 13px);
   line-height: normal;
   user-select: none;
 }
